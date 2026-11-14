@@ -85,5 +85,5 @@
 
 - `AGENTS.md` 与 `CLAUDE.md` 只在跨任务、跨阶段且必须启动即生效的长期约束发生变化时修改。
 - 阶段状态、临时门禁、“当前不做”、具体设计源状态和批次验证事实不得复制回根入口。
-- 两个文件除首段入口说明外必须逐字同步；修改任一文件时同步另一份，并执行 `npm run check:agent-guides`。
+- 两个文件必须逐字节一致；修改任一文件时同步另一份，并执行 `npm run check:agent-guides`。
 - 详细维护判定与内容归位规则见 `docs/development/agent-collaboration.md`。

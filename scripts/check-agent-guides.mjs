@@ -8,7 +8,8 @@ const checkedPaths = [...guidePaths, "docs/development/agent-collaboration.md"];
 const errors = [];
 
 async function readGuide(relativePath) {
-  const content = await readFile(path.join(rootDir, relativePath), "utf8");
+  const bytes = await readFile(path.join(rootDir, relativePath));
+  const content = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
 
   if (content.charCodeAt(0) === 0xfeff) {
     errors.push(`${relativePath} contains a UTF-8 BOM`);
@@ -21,10 +22,6 @@ async function readGuide(relativePath) {
   }
 
   return content;
-}
-
-function sharedBody(content) {
-  return content.split("\n").slice(3).join("\n");
 }
 
 async function checkLocalLinks(relativePath, content) {
@@ -61,8 +58,8 @@ const checkedContents = new Map(
 const agentsGuide = checkedContents.get("AGENTS.md");
 const claudeGuide = checkedContents.get("CLAUDE.md");
 
-if (sharedBody(agentsGuide) !== sharedBody(claudeGuide)) {
-  errors.push("AGENTS.md and CLAUDE.md must match exactly from line 4 onward");
+if (agentsGuide !== claudeGuide) {
+  errors.push("AGENTS.md and CLAUDE.md must have identical contents");
 }
 
 await Promise.all(
@@ -79,5 +76,5 @@ if (errors.length > 0) {
   process.exitCode = 1;
 } else {
   console.log("Agent guide check passed.");
-  console.log("Agent guides share the same body and have valid local links.");
+  console.log("Agent guides are identical and have valid local links.");
 }
