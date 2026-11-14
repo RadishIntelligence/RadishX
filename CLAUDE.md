@@ -46,7 +46,7 @@
 | Agent 协作、执行授权、文档分层 | [Agent 协作与执行规则](docs/development/agent-collaboration.md) |
 | 页面、功能、素材替换或发布目标 | [功能与目标文档](docs/features/README.md)及对应 feature 文档 |
 | 工程结构、前端、响应式、验证和提交 | [开发规范](docs/development/standards.md) |
-| 视觉方向、Pencil 和 family-ui | [视觉规范](docs/design/visual-guidelines.md)、[family-ui](docs/design/family-ui/README.md) |
+| 视觉方向、设计评审和 family-ui | [视觉规范](docs/design/visual-guidelines.md)、[family-ui](docs/design/family-ui/README.md) |
 | 素材准入、授权、转换和公开使用 | [素材治理](docs/assets/materials.md) |
 | Vercel、域名、跳转和发布边界 | [Vercel 与域名](docs/deployment/vercel.md) |
 | 已完成结果、验证证据和遗留风险 | [开发日志](docs/devlogs/README.md) |
@@ -63,7 +63,7 @@
 
 - 不跨工作区修改兄弟项目，不把兄弟项目代码整包迁入当前仓库。
 - 不执行破坏性 Git 操作，不覆盖或丢弃不属于当前任务的现有改动。
-- `.pen` 设计文件只能通过 Pencil 读写；历史设计基线的保留与当前设计源选择以视觉专题为准。
+- 已归档的设计源、预览和评审记录原样保留；当前设计评审和源稿管理按视觉专题执行。
 - 候选素材进入正式页面前必须按素材治理文档完成来源、授权和使用范围确认；不得覆盖原始素材。
 - 实现样式优先使用 `--rx-*` 语义 token，不在 JSX 中扩散硬编码颜色、阴影和复杂布局值。
 - 新增依赖、组件或抽象前先确认真实收益；能用语义 HTML、CSS 和现有组件完成时不扩大技术面。

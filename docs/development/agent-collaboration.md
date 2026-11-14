@@ -82,7 +82,7 @@
 | 当前阶段、优先级、临时门禁 | `docs/planning/current.md` |
 | 页面、功能、素材替换、发布目标 | 对应 `docs/features/*.md` |
 | 工程、响应式、验证、提交规则 | `docs/development/standards.md` |
-| 视觉方向、token、Pencil 流程 | `docs/design/` 对应文档 |
+| 视觉方向、token、设计评审流程 | `docs/design/` 对应文档 |
 | 素材来源、授权、转换、公开使用 | `docs/assets/materials.md` |
 | 域名、Vercel、跳转、部署 | `docs/deployment/vercel.md` |
 | 已完成结果和验证证据 | `docs/devlogs/YYYY-Www.md` |

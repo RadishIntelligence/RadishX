@@ -1,12 +1,12 @@
 # 视觉与前端规范
 
-本文定义 RadishX 官网的视觉基线、前端表现规则和 Pencil 设计约束。后续官网设计稿和 React 实现应优先遵守本文。
+本文定义 RadishX 官网的视觉基线、前端表现规则和设计评审规则。后续官网设计稿和 React 实现应优先遵守本文。
 
 ## 与家族统一 UI 规范的关系
 
 `docs/design/family-ui/` 提供通用 UI / 视觉原则、参考 token、组件形态与 UI 参考。本文是 RadishX 官网作为 **Brand 展示面** 的站点级应用与补充，负责官网页面节奏、品牌用色、Mascot 页 / About 页结构与素材约定。family-ui 不为具体项目分配颜色或跟踪采用进度；RadishX 的技术映射和已知差异见 [ui-addendum.md](ui-addendum.md)。
 
-当前运行时已接入 family-ui v26.7.3 灰玉 token；首页、项目详情、About 与 Mascot 已按 R2.2 编辑式方向完成 React-first 实现，共享 Header / Footer / 按钮 / 标题层级统一由 `global.css` 承载。`radishx-site-v0.pen` 是历史基线；R2.2 Pencil 设计源待回填。阶段验收与下一步只见 [当前规划](../planning/current.md)，具体实现差异见 [UI 差异附录](ui-addendum.md)。
+当前运行时已接入 family-ui v26.7.3 灰玉 token；首页、项目详情、About 与 Mascot 已按 R2.2 编辑式方向完成 React-first 实现，共享 Header / Footer / 按钮 / 标题层级统一由 `global.css` 承载。`radishx-site-v0.pen` 是历史基线；R2.2 的视觉依据为现行 React 实现、双端评审截图和页面专题。阶段验收与下一步只见 [当前规划](../planning/current.md)，具体实现差异见 [UI 差异附录](ui-addendum.md)。
 
 2026-09-06 新增的 R2 首页 / Radish 双端评审稿与交互说明位于同一 v1 文件，详见 [官网整体设计与美化](../features/site-design-refinement.md)。R2.1 作为 R2.2 的视觉参考保留；当前运行时已按 R2.2 编辑式结构实现，旧设计基线继续保留为历史。本文后续历史五项目结构不限制当前十三项目目录与页面叙事。
 
@@ -66,7 +66,7 @@ RadishX 是 Radish 系列项目矩阵官网，第一版应是创意品牌 / 游�
 
 第一版项目详情页暂不放真实截图和视频素材；主视觉区域可以使用图形化候选媒体框、项目状态信息和代码内文字 / CSS 临时项目标识。这些标识只作为官网信息识别，不是正式 Logo，后续在各项目有稳定素材后替换。
 
-Pencil 评审稿可以使用明确登记的生成式候选视觉探索构图，但候选必须留在 `assets/` 与设计源范围；未重新审核前不得进入 `public/` 或 React 实现。
+视觉评审稿可以使用明确登记的生成式候选视觉探索构图，但候选必须留在 `assets/` 与设计源范围；未重新审核前不得进入 `public/` 或 React 实现。
 
 ## craft 视觉手法（v1.2 基线）
 
@@ -319,12 +319,11 @@ About 页建议结构：
 - 移动端降低动效强度。
 - 必须尊重 `prefers-reduced-motion`。
 
-## Pencil 设计规则
+<a id="pencil-设计规则"></a>
 
-- RadishX 当前新视觉设计稿路径：`docs/design/sources/radishx-site-v1.pen`；`radishx-site-v0.pen` 作为已落地历史基线保留。
-- `.pen` 文件只能通过 Pencil MCP 或 Pencil 应用操作，不使用 shell 读取或解析。
-- 写入前必须确认 Pencil active editor 是 RadishX 路径，不能误写兄弟项目设计稿。
-- 新目标按实际受影响页面维护桌面与移动设计；当前 v1 保留 R2.1 首页与 Radish 评审稿，R2.2 首页、详情页、About 与 Mascot 为 React-first 实现，Pencil 源待回填。不因设计源换代而要求一次性重做所有页面。
-- R2.2 回填的顺位与范围由[整合目标](../features/site-design-refinement.md#后续批次)维护，不作为当前质量收口或线上核验的前置条件；这不取消未来新增 / 重做页面的设计确认。
-- 设计稿中的未审核图片必须标注为候选，不默认进入正式实现。
-- 设计定稿后再初始化或实现对应页面，不跳过视觉基线直接写 UI。
+## 设计评审与源稿
+
+- 新增、重做或显著改变页面结构时，先在对应功能专题定下范围，再用 Penpot 代表画板或可编辑的 React / HTML / CSS 原型完成桌面和移动评审。局部沿用已有视觉模式的改动以运行截图复核。
+- 记录受影响页面、断点、关键状态、评审结论以及可编辑源或代码锚点。实现后分别核对桌面和移动运行页面、交互与可访问性。
+- R2.2 沿用已确认的 React 实现、双端截图和页面专题。2026-11-14 起停用 Pencil，撤销旧稿回填。v0 的 craft 基准、v1 的灰玉与 R2.1 评审稿、原预览和评审记录均保留为历史证据。
+- 设计稿中的未审核图片必须标注为候选，按素材准入规则进入正式实现。
