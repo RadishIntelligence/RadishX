@@ -6,8 +6,8 @@
 
 本 Vercel 项目仅承载 RadishX 官网。Radish 与 RadishInk 是已确认的独立产品 Web 入口；2026-11-02 所有者新增确认 RadishUI 设计系统展示站。独立子域不属于本官网的路由或重写规则，未部署产品继续不登记暂定域名。
 
-- GitHub 仓库：`https://github.com/laugh0608/RadishX`
-- Vercel 项目：2026-11-02 控制台显示 [DaBaiLuoBo / radish-x](https://vercel.com/dabailuobo/radish-x)，Hobby；此前 scope 为 `laugh0608's projects`、项目为 `radishx`，历史核查保留原名称。官网主域的端到端访问仍未在本批重新验收
+- GitHub 仓库：[RadishIntelligence/RadishX](https://github.com/RadishIntelligence/RadishX)，公开，默认分支为 `master`
+- Vercel 项目：[DaBaiLuoBo / radish-x](https://vercel.com/dabailuobo/radish-x)，Hobby，连接组织仓库，生产分支为 `master`
 - Canonical 主域名：`radishx.com`
 - 兼容访问入口：`https://www.radishx.com/`，跳转到 `https://radishx.com/`
 - 站点内容：首页、十三个产品介绍页、Mascot、About
@@ -31,7 +31,7 @@
 
 第一版部署边界：
 
-1. 公开 GitHub 仓库使用 `laugh0608/RadishX`。
+1. 使用公开 GitHub 仓库 `RadishIntelligence/RadishX` 的 `master` 分支自动部署生产站点。
 2. Vercel 只构建和部署本官网静态站点。
 3. `radishx.com` 是官网 canonical 主域。
 4. `www.radishx.com` 作为兼容访问入口跳转到根域，并保留路径。
@@ -85,9 +85,15 @@
 - 后续线上检查记录见 [视觉 QA 与发布检查](../features/visual-qa-and-release.md)；只对各自日期和目标有效。
 - 当前版本核验状态见 [当前规划](../planning/current.md)。
 
+## 2026-11-14 迁入 RadishIntelligence
+
+GitHub 仓库原地转入 `RadishIntelligence/RadishX`，仓库 ID 为 `1266258201`。旧地址返回 `301` 跳转到组织仓库，本地 `origin` 已切换。原 Vercel 项目 `DaBaiLuoBo/radish-x` 自动识别新归属，继续承载 `radishx.com`、`www.radishx.com` 和 `radishx.vercel.app`。
+
+组织仓库 `master` 的 `1470ff0` 由 Git 自动触发生产部署，状态为 `READY`。迁移验收的生产 HTTP smoke 覆盖 17 条路由、29 张公开图片、`robots.txt`、`sitemap.xml` 和 `www` 跳转，确认 `www` 返回 `307` 并保留路径和查询参数。[生产部署记录](https://vercel.com/dabailuobo/radish-x/5En9jocnRw7CprPYngE28mEqqYeK) · [迁移验收日志](https://github.com/RadishIntelligence/RadishX/blob/541baea39b9d97cb2a18f1a9fea2e9b1e0a1e608/docs/devlogs/2026-W46.md#2026-11-14-组织仓库迁移)
+
 ## 2026-11-01 迁入组织评估（未执行）
 
-**最终决定：2026-11-01 所有者确认不迁移。** GitHub 保留 `laugh0608/RadishX`，Vercel 保留 `laugh0608's projects` 下的 `radishx`，现有 Git 连接、域名和 DNS 继续沿用。迁移事项关闭，不再作为待办；下方保留当时的评估与核查事实，仅供历史参考，不代表执行计划或授权。
+2026-11-01 所有者确认暂缓迁移。以下保留当日的评估、控制台快照和备选方案。实际执行结果见 [2026-11-14 迁移验收](#2026-11-14-迁入-radishintelligence)。
 
 评估时的候选目标为 `RadishIntelligence/RadishX`，继续使用 RadishX 官网名、`radishx.com` 主域与现有 Vercel 项目。GitHub 仓库所有者、仓库名、Vercel 项目归属和域名是分别管理的对象；移动 GitHub 仓库不要求同时重命名或另建 Vercel 项目。展示品牌统一为「萝卜智能 · Radish Intelligence」，不把暂定公司全名当作已成立公司。
 
@@ -100,7 +106,7 @@
 | `RadishIntelligence/radishintelligence.github.io` | 只有确实采用组织 GitHub Pages 用户站点时才有命名意义；目前使用 Vercel，无需这样命名 |
 | 组织展示仓库 `.github` | 保持 `.github` 和 `profile/README.md`；本地目录名不影响展示 |
 
-GitHub API 只读核验：`laugh0608/RadishX` 当前公开、默认分支为 `master`，未启用 GitHub Pages；当前用户拥有仓库 admin 权限及目标组织 admin 身份，目标组织没有同名仓库。组织展示仓库为公开的 `RadishIntelligence/.github`。组织 installations 接口返回 0，尚未安装 Vercel GitHub App；迁移前需完成目标组织的 App 授权及目标仓库访问配置。本地没有 `.vercel/project.json`。
+当日 GitHub API 只读核验：`laugh0608/RadishX` 当时公开、默认分支为 `master`，未启用 GitHub Pages；所有者具备仓库 admin 权限及目标组织 admin 身份，目标组织当时没有同名仓库。组织展示仓库为公开的 `RadishIntelligence/.github`。当日组织 installations 接口返回 0，评估将 Vercel GitHub App 授权及目标仓库访问列为迁移前核查项。当时本地没有 `.vercel/project.json`。
 
 ### 控制台核查快照
 
@@ -138,7 +144,7 @@ Vercel 官方说明存在口径差异：[Git 部署说明](https://vercel.com/do
 
 ### GitHub 迁移执行顺序
 
-建议迁移步骤（须另行授权后执行）：
+2026-11-01 评估时提出的迁移步骤：
 
 1. 在现有 Vercel 项目记录 ID、团队 / 套餐、Git 连接、生产分支、Build `npm run build`、Output `dist`、Node 版本、环境变量作用域、域名和现网部署提交；敏感值不写入仓库。先确认组织仓库连接资格，以及 Vercel GitHub App 对目标仓库的访问权限。
 2. 核对 GitHub 转移权限、目标无同名仓库、Rulesets / 权限 / Actions 设置；将仓库转移到 `RadishIntelligence`，保留 `RadishX` 名称和公开可见性。转移后复核权限和保护规则，不假设原设置自动满足组织要求。

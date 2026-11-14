@@ -1,6 +1,6 @@
 # 当前规划
 
-最后更新：2026-11-14（停用 Pencil，取消 R2.2 回填）
+最后更新：2026-11-14（停用 Pencil，取消 R2.2 回填；同步组织仓库迁移状态）
 
 ## 当前阶段
 
@@ -10,7 +10,7 @@
 
 - React 与本地验证：指定 R2.2 页面批次已通过；不代表所有历史质量问题均已处理，细项见[质量目标](../features/site-quality-and-public-content.md#待处理问题)。
 - 设计：R2.2 以 React 实现、已确认的双端截图和页面专题为视觉基线。2026-11-14 停用 Pencil，取消 R2.2 的 `.pen` 回填。[视觉规范](../design/visual-guidelines.md#设计评审与源稿)
-- 线上：本批未核验当前部署、远端版本或域名跳转，不能认定已包含 R2.2；历史 smoke 只证明对应候选。
+- 线上：2026-11-14 官网仓库迁入 `RadishIntelligence/RadishX`，沿用 `DaBaiLuoBo/radish-x` 和主域 `radishx.com`。组织仓库 `master` 的自动生产部署和官网 HTTP smoke 已通过迁移验收。R2.2 的线上覆盖仍按对应发布候选核验。[迁移验收](../deployment/vercel.md#2026-11-14-迁入-radishintelligence)
 - RadishUI 有限试点：2026-11-11 在 `feature/radishui-about-entry` 本地完成实施与技术验收（Chrome 231 / Safari 9 / Firefox 9，干净安装与实际回滚）；2026-11-12 所有者确认有限采用。PR #1 已合并（`72bdcfd`）并部署，生产核验通过。范围与边界见[有限试点](../features/radishui-pilot.md#2026-11-12-采用登记与发布状态)。
 - About 密度：2026-11-11 所有者确认后完成页面尺度修订（主标题上限 96→80、区块 64→48、区块留白 96→64、索引卡 460→380、仓库行 96→76）；Chrome 1440 / 390 明暗、Safari 1440、Firefox 1440 / 390 抽查通过。已随 PR #1 合并上线；生产 `/about` 核验通过。详见 [About 专题](../features/about-contact-surface.md#2026-11-11-密度修订)。
 
@@ -18,7 +18,7 @@
 
 第一顺位调整为[官网质量与对外表达收口](../features/site-quality-and-public-content.md)：先校准内容与问题现状，再修复本批必要问题，最后在候选与授权明确后核验线上。R2.2 首页、详情页、About、Mascot 与共享层已完成 React-first 实现、双端复核，并由所有者于 2026-10-17 确认四页截图；单张表情裁切已修复。[整体设计与美化](../features/site-design-refinement.md)维护共享视觉基线与评审证据。四张 R2.1 主画板与一张交互说明保留为历史评审稿，不再直接代表当前十三项目页面。
 
-2026-11-01 按所有者要求同步为十三产品，新增 RadishForge；组织展示统一为「萝卜智能 · Radish Intelligence」，官网名保持 RadishX，组织入口指向 `RadishIntelligence`。Root、Memory、Ink 等状态按本地文档纠正；Checker 仍为配套仓库。只有 Radish 与 Ink 保留已确认的独立 Web 入口。范围、来源与本轮验证见[产品矩阵同步](../features/product-matrix-refresh.md#2026-11-01-组织品牌与十三产品同步)。组织迁移完成[评估](../deployment/vercel.md#2026-11-01-迁入组织评估未执行)后，所有者明确决定不迁移：保留 `laugh0608/RadishX` 及现有 Vercel 归属，迁移不再作为待办。四个展示仓库已按授权分别提交推送；未修改 Vercel 配置或 DNS。控制台显示 `9a0fbee` 为 Ready 生产部署，域名端到端访问仍未验收。
+2026-11-01 按所有者要求同步为十三产品，新增 RadishForge；组织展示统一为「萝卜智能 · Radish Intelligence」，官网名保持 RadishX，组织入口指向 `RadishIntelligence`。Root、Memory、Ink 等状态按本地文档纠正；Checker 仍为配套仓库。只有 Radish 与 Ink 保留已确认的独立 Web 入口。四个展示仓库已按授权分别提交推送。范围、来源与本轮验证见[产品矩阵同步](../features/product-matrix-refresh.md#2026-11-01-组织品牌与十三产品同步)。
 
 2026-11-02 按所有者确认同步 RadishUI：公开入口为 `https://ui.radishx.com/`，作为共享基础设施进入 About 与页脚，不增加独立产品数量或官网路由。About 更新为 16 个仓库、5 项域名、3 个独立 Web 入口；组织 Profile 补充设计系统入口，个人主页与个人 GitHub Profile 本轮不改。范围、来源与验证见[最新批次](../features/product-matrix-refresh.md#2026-11-02-radishui-共享基础设施入口)和 [W45 日志](../devlogs/2026-W45.md)。
 
@@ -32,7 +32,7 @@
 
 1. 校准内容与 Q01–Q09 现状，明确本批仍存在的问题、被替代项和后置项；本轮源码核对已更新清单，浏览器与公开入口核验仍待执行。
 2. 按质量专题完成必要修正及定向双端验证；不因旧清单重复修复已不存在的实现，也不将局部源码核对写成全站通过。
-3. 确定发布候选与范围，获对应授权后核验线上版本、正式路由、资源和 `www` 跳转；保留 GitHub / Vercel 现有归属，不重启组织迁移。
+3. 确定发布候选与范围，获对应授权后核验该候选的线上版本、正式路由、资源和 `www` 跳转。
 4. About 有限采用已上线并完成生产核验；下一步选择一个有真实交互需求的产品场景，另行确认范围；不把本试点带入无关候选。
 5. SEO 静态输出限定范围后推进；不自动扩为全站重设计、token 迁移或框架迁移。
 
@@ -65,7 +65,7 @@
 ## 跨目标风险与待决事项
 
 - R2.2 四个页面线均为 React-first，线上版本仍需核验。本地构建通过不能代替发布证据。
-- 十三产品已于 2026-11-01 只读核对本地 README 与当前状态；这些文档中的指定环境证据不等于本轮产品验收。生产可用性尚未验收；Vercel 控制台的提交与状态快照见[部署核查](../deployment/vercel.md#控制台核查快照)。
+- 十三产品已于 2026-11-01 只读核对本地 README 与当时状态。官网产品介绍路由已纳入迁移 HTTP smoke，各独立产品的生产可用性仍待分别核验。
 - 首批 10 张单张表情 Web 图的裁切偏移已于 2026-10-17 修复：按源表情格实际卡片边界重裁为 256×256，逐张复核无相邻行标签；原图未改，旧公开图备份在 `output/expression-crop-2026-10-17/backup/`。
 - SEO 静态输出、未知路径响应和验证入口仍处于方案准备，不预设工具或依赖。
 - R2.2 全站标题保留 `-0.02em` 展示字距与含 `vw` 的 `clamp()`；后续按桌面、移动及文字缩放证据处理，不继续扩大负字距。
