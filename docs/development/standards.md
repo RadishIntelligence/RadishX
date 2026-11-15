@@ -129,6 +129,8 @@ public/
 - `/ink`
 - `/ledger`
 - `/root`
+- `/forge`
+- `/chat`
 - `/mascot`
 - `/about`
 

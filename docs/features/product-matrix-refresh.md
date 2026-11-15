@@ -1,7 +1,15 @@
 # Radish 产品矩阵同步与扩展规划
 
-状态：十三产品保持；本轮同步 RadishUI 共享基础设施与公开入口
+状态：十四个独立产品的本地同步批次
 最后更新：2026-11-02
+
+## 2026-11-15 RadishChat 与 RadishLink 仓库归属同步
+
+所有者确认基于 `origin/master` 扩展为十四个独立产品。RadishChat（萝卜聊天）定位为面向日常私聊、小群和 Markdown 消息的独立即时通讯工具。P1 Web 聊天与自部署内测候选已通过本机联合验收并进入稳定主线，官网提供仓库和文档入口。RadishLink 已转入 `RadishIntelligence/RadishLink`，同步详情、About 和组织主页的仓库归属及文档链接。
+
+沿用首页目录、R2.2 详情模板和代码内文字展面，新增 `/chat`，覆盖首页、项目导航、页脚、About、metadata、sitemap 和发布检查。保留四项精选，目录末排使用既有四列紧凑布局，移动端沿用单列。About 列出 17 个仓库、5 项域名与 3 个独立 Web 入口。RadishUI 单列为共享设计系统，RadishAxiomChecker 归入 Axiom。Catalyst 的状态改为基础整合已通过首程验收。
+
+来源为 [RadishChat 稳定主线](https://github.com/laugh0608/RadishChat/blob/3af1b55e39d88a2e72b2c5baf939ea8a928a4513/docs/status/current.md)、[RadishLink 迁移记录](https://github.com/RadishIntelligence/RadishLink/blob/dev/docs/status/current.md)和 [Catalyst 当前规划](https://github.com/laugh0608/RadishCatalyst/blob/dev/docs/planning/current.md)。本批本地验证见 [W46 日志](../devlogs/2026-W46.md#2026-11-15-radishchat-与项目入口同步)。
 
 ## 2026-11-02 RadishUI 共享基础设施入口
 

@@ -59,7 +59,7 @@ export const repositories = [
   },
   ...projects.map((project) => ({
     name: project.name,
-    ownerRepo: `laugh0608/${project.name}`,
+    ownerRepo: new URL(project.githubUrl).pathname.slice(1),
     href: project.githubUrl,
     status: project.status,
     description: project.tagline,
@@ -79,7 +79,7 @@ export const domainSurfaces = [
     isIndependentEntry: false,
     domain: "radishx.com",
     status: "官网主域",
-    description: "承载首页、十三个项目介绍页、萝小白和 About。",
+    description: `承载首页、${projects.length} 个项目介绍页、萝小白和 About。`,
   },
   {
     label: "Compatibility",

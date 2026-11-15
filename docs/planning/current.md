@@ -1,6 +1,6 @@
 # 当前规划
 
-最后更新：2026-11-12（About 有限采用登记与密度修订）
+最后更新：2026-11-15（十四产品与 RadishLink 仓库入口同步）
 
 ## 当前阶段
 
@@ -16,13 +16,15 @@
 
 ## 当前活跃目标
 
-第一顺位调整为[官网质量与对外表达收口](../features/site-quality-and-public-content.md)：先校准内容与问题现状，再修复本批必要问题，最后在候选与授权明确后核验线上。R2.2 首页、详情页、About、Mascot 与共享层已完成 React-first 实现、双端复核，并由所有者于 2026-10-17 确认四页截图；单张表情裁切已修复。[整体设计与美化](../features/site-design-refinement.md)继续负责历史基线与设计源回填；Pencil 回填不再作为本批质量修正或发布核验的前置条件。四张 R2.1 主画板与一张交互说明保留为历史评审稿，不再直接代表当前十三项目页面。
+2026-11-15 本地内容批次接入 RadishChat，并同步 RadishLink 的组织仓库归属。产品矩阵十四项，About 列出 17 个公开仓库。公开范围与验证见[矩阵同步批次](../features/product-matrix-refresh.md#2026-11-15-radishchat-与-radishlink-仓库归属同步)。本批等待后续发布安排。
+
+第一顺位调整为[官网质量与对外表达收口](../features/site-quality-and-public-content.md)：先校准内容与问题现状，再修复本批必要问题，最后在候选与授权明确后核验线上。R2.2 首页、详情页、About、Mascot 与共享层已完成 React-first 实现、双端复核，并由所有者于 2026-10-17 确认四页截图；单张表情裁切已修复。[整体设计与美化](../features/site-design-refinement.md)继续负责历史基线与设计源回填；Pencil 回填不再作为本批质量修正或发布核验的前置条件。四张 R2.1 主画板与一张交互说明保留为历史评审稿，不再直接代表当前官网页面。
 
 2026-11-01 按所有者要求同步为十三产品，新增 RadishForge；组织展示统一为「萝卜智能 · Radish Intelligence」，官网名保持 RadishX，组织入口指向 `RadishIntelligence`。Root、Memory、Ink 等状态按本地文档纠正；Checker 仍为配套仓库。只有 Radish 与 Ink 保留已确认的独立 Web 入口。范围、来源与本轮验证见[产品矩阵同步](../features/product-matrix-refresh.md#2026-11-01-组织品牌与十三产品同步)。当时的仓库归属决定见[历史评估](../deployment/vercel.md#2026-11-01-迁入组织评估未执行)。
 
 2026-11-14 官网仓库迁入 `RadishIntelligence/RadishX`，Vercel 继续由原项目 `DaBaiLuoBo/radish-x` 承载，主域为 `radishx.com`。[迁移记录](../deployment/vercel.md#2026-11-14-迁入-radishintelligence)
 
-2026-11-02 按所有者确认同步 RadishUI：公开入口为 `https://ui.radishx.com/`，作为共享基础设施进入 About 与页脚，不增加独立产品数量或官网路由。About 更新为 16 个仓库、5 项域名、3 个独立 Web 入口；组织 Profile 补充设计系统入口，个人主页与个人 GitHub Profile 本轮不改。范围、来源与验证见[最新批次](../features/product-matrix-refresh.md#2026-11-02-radishui-共享基础设施入口)和 [W45 日志](../devlogs/2026-W45.md)。
+2026-11-02 按所有者确认同步 RadishUI：公开入口为 `https://ui.radishx.com/`，作为共享基础设施进入 About 与页脚，不增加独立产品数量或官网路由。About 更新为 16 个仓库、5 项域名、3 个独立 Web 入口；组织 Profile 补充设计系统入口，个人主页与个人 GitHub Profile 本轮不改。范围、来源与验证见[RadishUI 批次](../features/product-matrix-refresh.md#2026-11-02-radishui-共享基础设施入口)和 [W45 日志](../devlogs/2026-W45.md)。
 
 2026-11-08 按所有者确认开展 RadishUI 临时消费测试（不计入正式产品试点）：在 About 页用共享 `Button` + `Dialog` 做入口卡，验证 tarball 消费与旧 family-ui token 层的桥接；本地实现与限定浏览器检查已完成，所有者已确认视觉；依赖版本已同步 RadishUI 26.11.1，分支仅在本机，未推送、未部署、未合并 `master`。该测试不进入正式发布，也不计入 RadishUI F-02.6 产品采用。范围、依赖、例外、结果与回滚见[RadishUI 临时消费测试](../features/radishui-pilot.md)。
 

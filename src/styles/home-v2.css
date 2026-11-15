@@ -912,6 +912,10 @@
   line-height: 1;
 }
 
+.home2-collection-item--span-3 .home2-collection-art--link strong {
+  font-size: clamp(38px, 4vw, 58px);
+}
+
 .home2-collection-art--link p {
   font-family: var(--rx-font-body);
   font-size: 13px;

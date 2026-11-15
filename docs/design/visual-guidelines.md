@@ -8,7 +8,7 @@
 
 当前运行时已接入 family-ui v26.7.3 灰玉 token；首页、项目详情、About 与 Mascot 已按 R2.2 编辑式方向完成 React-first 实现，共享 Header / Footer / 按钮 / 标题层级统一由 `global.css` 承载。`radishx-site-v0.pen` 是历史基线；R2.2 Pencil 设计源待回填。阶段验收与下一步只见 [当前规划](../planning/current.md)，具体实现差异见 [UI 差异附录](ui-addendum.md)。
 
-2026-09-06 新增的 R2 首页 / Radish 双端评审稿与交互说明位于同一 v1 文件，详见 [官网整体设计与美化](../features/site-design-refinement.md)。R2.1 作为 R2.2 的视觉参考保留；当前运行时已按 R2.2 编辑式结构实现，旧设计基线继续保留为历史。本文后续历史五项目结构不限制当前十三项目目录与页面叙事。
+2026-09-06 新增的 R2 首页 / Radish 双端评审稿与交互说明位于同一 v1 文件，详见 [官网整体设计与美化](../features/site-design-refinement.md)。R2.1 作为 R2.2 的视觉参考保留；当前运行时已按 R2.2 编辑式结构实现，旧设计基线继续保留为历史。本文后续历史五项目结构不限制当前项目目录与页面叙事。
 
 ## 参考来源
 

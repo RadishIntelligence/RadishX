@@ -86,6 +86,9 @@ export type Project = {
   documentation: ProjectDocumentation[];
 };
 
+const radishLinkRepositoryUrl = "https://github.com/RadishIntelligence/RadishLink";
+const radishChatRepositoryUrl = "https://github.com/laugh0608/RadishChat";
+
 export const projects: Project[] = [
   {
     id: "radish",
@@ -169,11 +172,11 @@ export const projects: Project[] = [
     summary: "RadishCatalyst 以异星化工生产经营为核心，让探索中的发现逐步转化为可复现、可扩展的工业生产能力。",
     orbitLabel: "游戏与世界观",
     role: "探索与生产相互推动的工业科幻游戏",
-    stage: "三维工厂已有开发机基线，推进统一 Demo 设计",
+    stage: "统一 Demo 的基础整合已通过首程验收",
     status: "In Development",
     chips: ["Factory", "Industrial Sci-fi", "Exploration"],
     capabilities: ["三维基础工厂建造与生产", "探索发现与配方试制", "电力网络与生产统计建设"],
-    signals: ["基础工厂已完成开发机验收", "核心、材料、能源与研究成长路线正在整合", "Windows / 目标硬件验收与公开分发待完成"],
+    signals: ["基础整合支持新建和跨进程继续，已通过首程验收", "开拓回报与测控优化继续在隔离存档内验证", "Windows / 目标硬件验收与公开分发待完成"],
     visual: {
       src: "/images/projects/catalyst/radishcatalyst-demo-first-screen-web.jpg",
       alt: "RadishCatalyst 异星工业基地 demo 首屏概念图，含资源 HUD、基地建筑群、物品栏和小地图",
@@ -504,7 +507,7 @@ export const projects: Project[] = [
     name: "RadishLink",
     shortName: "Link",
     path: "/link",
-    githubUrl: "https://github.com/laugh0608/RadishLink",
+    githubUrl: radishLinkRepositoryUrl,
     mark: {
       monogram: "L",
       wordmark: "Link",
@@ -540,13 +543,13 @@ export const projects: Project[] = [
     documentation: [
       {
         label: "Docs index",
-        href: "https://github.com/laugh0608/RadishLink/tree/dev/docs",
+        href: `${radishLinkRepositoryUrl}/tree/dev/docs`,
         description: "项目定位、设计与开发文档。",
         boundary: "文档目标与当前已实现能力分别说明。"
       },
       {
         label: "Current status",
-        href: "https://github.com/laugh0608/RadishLink/blob/dev/docs/status/current.md",
+        href: `${radishLinkRepositoryUrl}/blob/dev/docs/status/current.md`,
         description: "当前阶段、能力与后续计划。",
         boundary: "以项目限定范围为准，不等于已公开发布。"
       }
@@ -554,7 +557,7 @@ export const projects: Project[] = [
     links: [
       {
         label: "GitHub",
-        href: "https://github.com/laugh0608/RadishLink",
+        href: radishLinkRepositoryUrl,
         isExternal: true
       }
     ]
@@ -869,6 +872,53 @@ export const projects: Project[] = [
       { label: "Current status", href: "https://github.com/laugh0608/RadishForge/blob/dev/docs/status/current.md", description: "上游可行性验证、实际证据与后续工作。", boundary: "协议探针不等于可运行的 RadishForge 产品。" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/laugh0608/RadishForge", isExternal: true }],
+  },
+  {
+    id: "chat",
+    tone: "chat",
+    name: "RadishChat",
+    shortName: "Chat",
+    path: "/chat",
+    githubUrl: radishChatRepositoryUrl,
+    mark: {
+      monogram: "C",
+      wordmark: "Chat",
+      label: "Temporary mark",
+      note: "RadishX 代码内临时标识，正式标识以 RadishChat 项目为准。",
+    },
+    tagline: "面向日常私聊、小群和 Markdown 消息的独立即时通讯工具",
+    summary: "RadishChat（萝卜聊天）让朋友和小群成员在自己选择的服务器上聊天，每个自部署实例可使用独立的本地账号。",
+    orbitLabel: "在线即时通讯",
+    role: "在自己选择的实例上聊天",
+    stage: "P1 Web 聊天与自部署内测候选已通过本机联合验收",
+    status: "In Development",
+    chips: ["Web", "Self-hosted", "Markdown"],
+    capabilities: ["使用本地账号登录自部署实例", "一对一私聊与小群聊天", "收发 Markdown 消息，断线后补拉记录"],
+    signals: [
+      "已在本机 HTTPS 双实例验证聊天、备份恢复和数据迁移",
+      "P1 已合入稳定主线，群聊与 Bot 能力继续建设",
+      "Radish 账号接入待验收，暂无公开体验入口",
+    ],
+    assetReview: {
+      source: "项目 README 与稳定主线的当前状态文档。",
+      boundary: "代码内文字展面，正式标识与产品截图以项目为准。",
+      nextNeed: "有经过授权的正式素材时再更新。",
+    },
+    documentation: [
+      {
+        label: "Product plan",
+        href: `${radishChatRepositoryUrl}/blob/master/docs/planning/project-plan.md`,
+        description: "项目定位、首版范围与内测条件。",
+        boundary: "规划能力以项目后续验收为准。",
+      },
+      {
+        label: "Current status",
+        href: `${radishChatRepositoryUrl}/blob/master/docs/status/current.md`,
+        description: "P1 联合验收证据与后续开发进度。",
+        boundary: "本机验收覆盖文档中列出的候选与场景。",
+      },
+    ],
+    links: [{ label: "GitHub", href: radishChatRepositoryUrl, isExternal: true }],
   },
 ];
 

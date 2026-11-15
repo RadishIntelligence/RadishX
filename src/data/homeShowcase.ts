@@ -69,9 +69,10 @@ export const homeCollection: HomeCollectionItem[] = [
   { id: "nexus", category: "tools", tier: "medium", span: 7, tone: "paper" },
   { id: "flow", category: "explorations", tier: "medium", span: 5, tone: "blue" },
   { id: "forge", category: "tools", tier: "medium", span: 7, tone: "paper" },
-  { id: "link", category: "explorations", tier: "compact", span: 4, tone: "sand" },
-  { id: "ledger", category: "explorations", tier: "compact", span: 4, tone: "jade" },
-  { id: "root", category: "explorations", tier: "compact", span: 4, tone: "ink" },
+  { id: "chat", category: "community", tier: "compact", span: 3, tone: "mint", displayCategory: "Communication" },
+  { id: "link", category: "explorations", tier: "compact", span: 3, tone: "sand" },
+  { id: "ledger", category: "explorations", tier: "compact", span: 3, tone: "jade" },
+  { id: "root", category: "explorations", tier: "compact", span: 3, tone: "ink" },
 ];
 
 export function getHomeCategory(id: HomeCategoryId) {

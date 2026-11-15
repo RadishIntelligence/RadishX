@@ -263,6 +263,16 @@ export function CollectionArt({ projectId, tier, tone }: CollectionArtProps) {
     );
   }
 
+  if (projectId === "chat") {
+    return (
+      <div className={collectionArtClass(projectId, tone)} aria-hidden="true">
+        <span className="home2-collection-art__glyph">聊</span>
+        <p>私聊与小群</p>
+        <small>SELF-HOSTED / MARKDOWN</small>
+      </div>
+    );
+  }
+
   if (projectId === "link") {
     return (
       <div className={collectionArtClass(projectId, tone)} aria-hidden="true">
