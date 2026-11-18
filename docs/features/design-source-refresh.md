@@ -5,7 +5,7 @@
 
 ## 后续目标与适用范围
 
-本文件归档 `radishx-site-v0.pen` 的 craft 设计收敛过程，包含历史方案与阶段替代记录。当前灰玉首页采用独立 `radishx-site-v1.pen`，见 [灰玉品牌目标](grayjade-brand-refresh.md)；后续维护按受影响页面选择设计源，不因文末历史事项而回到 v0 重绘当前首页。
+本文件归档 `radishx-site-v0.pen` 的 craft 设计收敛过程，包含历史方案与阶段替代记录。灰玉首页的历史 v1 见[灰玉品牌目标](grayjade-brand-refresh.md)，现行设计流程见[视觉规范](../design/visual-guidelines.md#设计评审与源稿)。
 
 ## 目标
 

@@ -82,7 +82,7 @@
 | 当前阶段、优先级、临时门禁 | `docs/planning/current.md` |
 | 页面、功能、素材替换、发布目标 | 对应 `docs/features/*.md` |
 | 工程、响应式、验证、提交规则 | `docs/development/standards.md` |
-| 视觉方向、token、Pencil 流程 | `docs/design/` 对应文档 |
+| 视觉方向、token、设计评审流程 | `docs/design/` 对应文档 |
 | 素材来源、授权、转换、公开使用 | `docs/assets/materials.md` |
 | 域名、Vercel、跳转、部署 | `docs/deployment/vercel.md` |
 | 已完成结果和验证证据 | `docs/devlogs/YYYY-Www.md` |
@@ -127,8 +127,8 @@
 
 不满足这些条件的内容，应归入专题、当前规划、开发日志或历史记录。
 
-- 两个根入口只允许首段入口说明不同，从第 4 行开始必须完全一致。
-- `npm run check:agent-guides` 会检查两份正文同步、UTF-8 BOM、末尾换行和本地 Markdown 链接。
+- 两个根入口必须逐字节一致。
+- `npm run check:agent-guides` 会检查两份入口是否逐字节一致，并核对 UTF-8 BOM、换行和本地 Markdown 链接。
 - 修改根入口时同步检查关联 `docs/` 是否仍是真相源；修改阶段状态、临时门禁或设计稿版本时，不应反向更新根入口。
 - 根入口目标是保持短、稳定和可路由，建议不超过 `120` 行；超过时优先下沉按任务读取的细则。
 

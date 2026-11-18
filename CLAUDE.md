@@ -1,6 +1,6 @@
 # RadishX 协作约定
 
-本文件为 Claude Code 提供 RadishX 仓库中的启动级长期约束。
+本文件为 RadishX 仓库中的 AI 协作者与人工协作者提供启动级长期约束。
 
 ## 定位与优先级
 
@@ -46,7 +46,7 @@
 | Agent 协作、执行授权、文档分层 | [Agent 协作与执行规则](docs/development/agent-collaboration.md) |
 | 页面、功能、素材替换或发布目标 | [功能与目标文档](docs/features/README.md)及对应 feature 文档 |
 | 工程结构、前端、响应式、验证和提交 | [开发规范](docs/development/standards.md) |
-| 视觉方向、Pencil 和 family-ui | [视觉规范](docs/design/visual-guidelines.md)、[family-ui](docs/design/family-ui/README.md) |
+| 视觉方向、设计评审和 family-ui | [视觉规范](docs/design/visual-guidelines.md)、[family-ui](docs/design/family-ui/README.md) |
 | 素材准入、授权、转换和公开使用 | [素材治理](docs/assets/materials.md) |
 | Vercel、域名、跳转和发布边界 | [Vercel 与域名](docs/deployment/vercel.md) |
 | 已完成结果、验证证据和遗留风险 | [开发日志](docs/devlogs/README.md) |
@@ -63,7 +63,7 @@
 
 - 不跨工作区修改兄弟项目，不把兄弟项目代码整包迁入当前仓库。
 - 不执行破坏性 Git 操作，不覆盖或丢弃不属于当前任务的现有改动。
-- `.pen` 设计文件只能通过 Pencil 读写；历史设计基线的保留与当前设计源选择以视觉专题为准。
+- 已归档的设计源、预览和评审记录原样保留；当前设计评审和源稿管理按视觉专题执行。
 - 候选素材进入正式页面前必须按素材治理文档完成来源、授权和使用范围确认；不得覆盖原始素材。
 - 实现样式优先使用 `--rx-*` 语义 token，不在 JSX 中扩散硬编码颜色、阴影和复杂布局值。
 - 新增依赖、组件或抽象前先确认真实收益；能用语义 HTML、CSS 和现有组件完成时不扩大技术面。
@@ -77,6 +77,8 @@
 
 ## Git 约束
 
+RadishX 本地和远端只保留 `master`。开发、文档和发布修正直接在主工作树的 `master` 提交，不创建功能分支、发布分支或 PR。推送仍须项目所有者明确授权。
+
 - 使用简洁明确的 Conventional Commits 风格，按主题拆分代码与文档改动。
 - 提交前确认必要验证已经执行，且工作区没有误改兄弟项目或混入无关文件。
 - 使用当前用户 Git 身份，不添加任何 AI 协作者署名。
@@ -85,5 +87,5 @@
 
 - `AGENTS.md` 与 `CLAUDE.md` 只在跨任务、跨阶段且必须启动即生效的长期约束发生变化时修改。
 - 阶段状态、临时门禁、“当前不做”、具体设计源状态和批次验证事实不得复制回根入口。
-- 两个文件除首段入口说明外必须逐字同步；修改任一文件时同步另一份，并执行 `npm run check:agent-guides`。
+- 两个文件必须逐字节一致；修改任一文件时同步另一份，并执行 `npm run check:agent-guides`。
 - 详细维护判定与内容归位规则见 `docs/development/agent-collaboration.md`。

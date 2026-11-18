@@ -1,8 +1,8 @@
 # RadishX
 
-RadishX 是萝卜智能 · Radish Intelligence 的官网与统一入口。这个仓库作为 RadishX 官网根站点，通过 GitHub 托管代码，并使用 Vercel 部署（当前套餐待控制台核验）；当前主域为 <https://radishx.com/>，`www.radishx.com` 作为兼容入口跳转到根域。
+RadishX 是萝卜智能 · Radish Intelligence 的官网与统一入口。这个仓库作为 RadishX 官网根站点，通过 GitHub 托管代码，并使用 Vercel 部署；当前主域为 <https://radishx.com/>，`www.radishx.com` 作为兼容入口跳转到根域。
 
-当前仓库状态：Vite + React + TypeScript 静态官网已完成首版实现，包含首页、十四个产品详情页、`/mascot`、`/about` 和 404 页面；已接入路由、数据层、favicon、metadata、Open Graph / Twitter Card、`sitemap.xml`、`robots.txt`、Vercel History API fallback、公开图片和 family-ui 双层样式 token。首页、项目详情页、About 与 Mascot 已按 R2.2 编辑式方向完成 React-first 重构：首页为品牌字形 + 四项精选 + 十四项分层目录，详情页为 Hero / Focus / Current state / Explore / Continue，About 为联系 / 仓库 / 域名四段，Mascot 为三形态 / Gallery / 表情候选 / 使用边界；共享 Header、Footer、按钮与标题层级已收口。Pencil 设计源待回填。产品列表已按本地兄弟仓库更新为十四项；Axiom Checker 作为 Axiom 配套仓库。当前阶段和验证状态见 [当前规划](docs/planning/current.md)。
+当前仓库状态：Vite + React + TypeScript 静态官网已完成首版实现，包含首页、十四个产品详情页、`/mascot`、`/about` 和 404 页面；已接入路由、数据层、favicon、metadata、Open Graph / Twitter Card、`sitemap.xml`、`robots.txt`、Vercel History API fallback、公开图片和 family-ui 双层样式 token。首页、项目详情页、About 与 Mascot 已按 R2.2 编辑式方向完成 React-first 重构：首页为品牌字形 + 四项精选 + 十四项分层目录，详情页为 Hero / Focus / Current state / Explore / Continue，About 为联系 / 仓库 / 域名四段，Mascot 为三形态 / Gallery / 表情候选 / 使用边界；共享 Header、Footer、按钮与标题层级已收口。R2.2 的视觉依据为 React 实现和已确认的双端截图。产品列表已按本地兄弟仓库更新为十四项；Axiom Checker 作为 Axiom 配套仓库。当前阶段和验证状态见 [当前规划](docs/planning/current.md)。
 
 ## 已确认方向
 
@@ -11,10 +11,10 @@ RadishX 是萝卜智能 · Radish Intelligence 的官网与统一入口。这个
 - 页面结构：首页 + 十四个产品详情页 + About 页面 + 虚拟形象页面
 - 官网气质：偏创意品牌、游戏感和视觉冲击，参考 Apple 官网的克制文案、大幅视觉、清晰节奏和强产品呈现，同时继承 Radish 的淡雅新中式、纸感、印色感和低饱和轻纹样
 - 家族 UI 规范：`docs/design/family-ui/` 提供 family-ui v26.7.3 通用视觉原则、参考 token、组件形态与 UI 参考，不分配具体项目配色，也不跟踪其他项目的采用进度
-- 设计流程：保留 `docs/design/sources/radishx-site-v0.pen` 作为历史基线；R2.1 首页 / Radish 双端评审稿保留在 `radishx-site-v1.pen`；R2.2 首页采用 React-first 实现，Pencil 源后补
+- 设计流程：保留 `docs/design/sources/radishx-site-v0.pen` 作为历史基线；R2.1 首页 / Radish 双端评审稿保留在 `radishx-site-v1.pen`；R2.2 以 React 实现、双端截图和专题文档为基线，新设计按[视觉规范](docs/design/visual-guidelines.md#设计评审与源稿)推进
 - 前端实现：已建立 `src/` 推荐目录结构，使用轻量路由表实现 `/`、十四个产品页、`/mascot` 和 `/about`
 - 素材使用：首批 Mascot / About 图片、项目代表图、表情 / 贴纸整图预览已审核并生成 Web 版本；后续截图、Logo、角色图、单张贴纸或活动图正式用于页面前仍需先审核具体选图
-- GitHub 仓库：公开仓库
+- GitHub 仓库：公开，仅维护 `master`。开发与文档直接提交到该分支，推送后由 Vercel 自动部署。
 - 许可证：source-available，详见 [LICENSE](LICENSE)
 
 ## 当前开发节奏
@@ -222,7 +222,7 @@ npm run check:http-smoke -- --base-url http://127.0.0.1:4500
 - 十四个产品后续是否提供真实截图或可公开视频素材。
 - RadishMind 后续是否补项目自有 Logo、Console 截图或协议 / 评测可视化图。
 - 十四个产品是否已有稳定 Demo、文档站、下载页、在线入口、项目域名或发布计划需要官网同步。
-- R2.2 首页、详情页、About 与 Mascot 已通过所有者截图确认；首批单张表情已完成重裁复核；R2.2 Pencil 设计源回填仍待后续批次。
+- R2.2 首页、详情页、About 与 Mascot 已通过所有者截图确认；首批单张表情已完成重裁复核；后续设计与验收见[当前规划](docs/planning/current.md)。
 - “萝小白”首批单张表情已生成 Web 展示图并接入 `/mascot` 候选预览区；后续如需开放下载、素材包、社交贴纸包或外部分发，仍需另行确认授权和文件包边界。具体 seasonal 活动实现仍待确认。
 - 线上 HTTP、根域跳转、路径保留以及桌面 / 移动端截图级 smoke 已完成；后续如果页面、资源或部署变化，再复跑对应检查。
 

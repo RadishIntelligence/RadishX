@@ -1,7 +1,7 @@
 # RadishX 官网 UI 差异附录
 
 - 运行时 token：family-ui `v26.7.3` 灰玉参考。
-- 首页、项目详情、About 与 Mascot：R2.2 React-first 编辑式页面；Pencil 设计源待回填。
+- 首页、项目详情、About 与 Mascot：R2.2 React-first 编辑式页面；以现行实现和已确认的桌面 / 移动截图为视觉基线。
 - 共享 Header / Footer / 按钮 / 标题层级：`global.css` 承载，页面样式按页面拆分。
 - Profile：Brand 展示面。
 - 页面范围、验收与下一步以 [当前规划](../planning/current.md) 为准。

@@ -236,7 +236,7 @@ npm run check:http-smoke -- --base-url https://radishx.com --www-url https://www
 
 ## 后续事项
 
-- 后续如需要把设计源升级为精确实现稿，再通过 Pencil 逐屏重绘首页、项目详情模板、Mascot 页和 About 页；当前只完成实现口径同步说明，不做大面积视觉重做。
+- 后续视觉复核按[视觉规范](../design/visual-guidelines.md#设计评审与源稿)选择受影响的代表页面与视口。
 - 后续如页面代码、公开图片资源、Vercel 部署或域名策略变化，复跑线上 HTTP smoke 和 Playwright 桌面 / 移动端截图级 smoke。
 - 首页主视觉或 Open Graph 图替换后，复查分享预览。
 - 五个项目有独立站上线后，重新评估域名区和 sitemap 边界。
