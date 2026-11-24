@@ -1,7 +1,13 @@
 # Radish 产品矩阵同步与扩展规划
 
 状态：十四个独立产品的本地同步批次
-最后更新：2026-11-02
+最后更新：2026-11-24
+
+## 2026-11-24 RadishInk 仓库归属同步
+
+RadishInk 迁入 `RadishIntelligence/RadishInk`。`/ink` 的源码与 `dev` 文档入口、About 仓库列表、官网 README 和组织主页均改用组织地址。在线写作入口为 `ink.radishx.com`。
+
+官网详情同步首个自托管双镜像正式版 `v26.11.2-release`，授权范围以项目许可为准。真实 Radish OIDC 联调、手机端和部分公众号场景仍待验收。首个组织镜像版 `v26.11.3-test` 属于测试轨道。 [迁移验收](https://github.com/RadishIntelligence/RadishInk/blob/dev/docs/records/2026-11-24-repository-transfer.md) · [自托管正式版](https://github.com/RadishIntelligence/RadishInk/releases/tag/v26.11.2-release) · [本批日志](../devlogs/2026-W48.md#2026-11-24-radishink-仓库归属同步)
 
 ## 2026-11-15 RadishChat 与 RadishLink 仓库归属同步
 

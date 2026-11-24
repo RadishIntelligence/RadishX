@@ -44,7 +44,7 @@ RadishX 是萝卜智能 · Radish Intelligence 的官网与统一入口。这个
 
 - `RadishX`：<https://github.com/RadishIntelligence/RadishX>
 - `Radish`：<https://github.com/laugh0608/Radish>
-- `RadishInk`：<https://github.com/laugh0608/RadishInk>
+- `RadishInk`：<https://github.com/RadishIntelligence/RadishInk>
 - `RadishCatalyst`：<https://github.com/laugh0608/RadishCatalyst>
 - `RadishFlow`：<https://github.com/laugh0608/RadishFlow>
 - `RadishMind`：<https://github.com/laugh0608/RadishMind>

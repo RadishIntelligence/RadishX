@@ -88,6 +88,7 @@ export type Project = {
 
 const radishLinkRepositoryUrl = "https://github.com/RadishIntelligence/RadishLink";
 const radishChatRepositoryUrl = "https://github.com/laugh0608/RadishChat";
+const radishInkRepositoryUrl = "https://github.com/RadishIntelligence/RadishInk";
 
 export const projects: Project[] = [
   {
@@ -691,7 +692,7 @@ export const projects: Project[] = [
     shortName: "Ink",
     path: "/ink",
     domain: { name: "ink.radishx.com" },
-    githubUrl: "https://github.com/laugh0608/RadishInk",
+    githubUrl: radishInkRepositoryUrl,
     mark: {
       monogram: "I",
       wordmark: "Ink",
@@ -702,11 +703,15 @@ export const projects: Project[] = [
     summary: "RadishInk（萝卜墨笺）是基于 WeMD 二次开发的 Markdown 写作与微信公众号排版工具，以 Web 方式提供编辑、主题预览和富文本复制，让写作与排版在浏览器中完成。",
     orbitLabel: "写作与公众号排版",
     role: "Radish 家族的 Web 写作与排版工具",
-    stage: "Web 已部署，文章资源与自托管能力持续建设",
+    stage: "Web 写作入口已上线，自托管双镜像已发布",
     status: "Web Available",
     chips: ["Markdown", "Web-first", "WeChat Publishing"],
     capabilities: ["Markdown 编辑与主题预览", "浏览器本地草稿与目录工作区", "微信公众号富文本复制"],
-    signals: ["通过 ink.radishx.com 在线使用", "浏览器与目录工作区可用；服务器工作区已有源码集成，真实 OIDC 待联调", "手机与公众号实测仍有待验项，自托管分发尚未完成"],
+    signals: [
+      "通过 ink.radishx.com 在线使用，支持浏览器草稿与目录工作区",
+      "获授权用户可使用配套的 Web 与 Server 镜像自托管",
+      "真实 Radish OIDC 联调、手机端与部分公众号场景仍待验收",
+    ],
     assetReview: {
       source: "项目文字定位与代码内临时标识",
       boundary: "不代表产品截图或正式 Logo。",
@@ -715,13 +720,13 @@ export const projects: Project[] = [
     documentation: [
       {
         label: "Docs index",
-        href: "https://github.com/laugh0608/RadishInk/tree/dev/docs",
+        href: `${radishInkRepositoryUrl}/tree/dev/docs`,
         description: "项目文档入口，覆盖产品范围、开发指南和当前进度。",
         boundary: "文档中的本地开发进度不代表线上版本已包含全部能力。",
       },
       {
         label: "Project overview",
-        href: "https://github.com/laugh0608/RadishInk/blob/dev/README.md",
+        href: `${radishInkRepositoryUrl}/blob/dev/README.md`,
         description: "使用说明、WeMD 来源与分范围许可说明。",
         boundary: "源码可见，各部分许可与授权范围见项目说明。",
       },
@@ -734,7 +739,7 @@ export const projects: Project[] = [
       },
       {
         label: "GitHub",
-        href: "https://github.com/laugh0608/RadishInk",
+        href: radishInkRepositoryUrl,
         isExternal: true,
       },
     ],
