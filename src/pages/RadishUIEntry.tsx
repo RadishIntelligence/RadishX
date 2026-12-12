@@ -27,10 +27,10 @@ export default function RadishUIEntry({ onReady }: { onReady(button: HTMLButtonE
         }
       >
         <p className="about2-radishui-entry__lead">
-          RadishUI 提供跨平台的语义 token、React 组件和展示范例；独立站点为 ui.radishx.com。
+          RadishUI 的 React 与 tokens 包 26.12.1 已在 GitHub Packages 受限发行。
         </p>
         <p className="about2-radishui-entry__note">
-          本次试点只接入 Button 与 Dialog；站点其余样式与 family-ui token 副本保持原值。
+          本页仍使用 26.11.1 试点包，仅接入 Button 与 Dialog。界面示例可在展示站预览。
         </p>
         <a
           className="about2-radishui-entry__link"

@@ -55,7 +55,7 @@ export const repositories = [
     ownerRepo: "RadishIntelligence/RadishUI",
     href: radishUIRepositoryUrl,
     status: "共享基础设施",
-    description: "家族共享设计系统，提供视觉基础、通用组件与界面范例；当前为工程预览。",
+    description: "家族共享设计系统，提供组件预览。React 与 tokens 包 26.12.1 已受限发行。",
   },
   ...projects.map((project) => ({
     name: project.name,

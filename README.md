@@ -26,19 +26,19 @@ RadishX 是萝卜智能 · Radish Intelligence 的官网与统一入口。这个
 本官网按十四个独立产品组织内容：
 
 - `Radish`：面向兴趣与创作者群体的现代社区，Web 已发布，Flutter Native 按平台建设。
-- `RadishCatalyst`：异星化工生产经营游戏，统一 Demo 的基础整合已通过首程验收。
+- `RadishCatalyst` 为异星化工生产经营游戏，正式项目正在验证三维灰盒，旧 Demo 首程验收仅适用于旧版。
 - `RadishFlow`：以 Rust 为核心的可扩展流程模拟平台，已恢复正常开发。
 - `RadishMind`：AI 应用、工作流与模型集成平台，处于内部开发者预览。
-- `RadishLex`：本地优先的中文输入系统，建设离线输入、个人化与自部署加密同步。
+- `RadishLex` 为本地优先的中文输入系统，开发分支优先完善 macOS 输入、个人化与管理端。
 - `RadishAxiom`：面向 AI Agent 的验证优先语言与可信语义层；`RadishAxiomChecker` 是其配套检查器，合计一个产品。
 - `RadishLink`：离线自组网通信设备与协议探索。
 - `RadishMemory`：用户拥有、模型无关的个人长期记忆与上下文系统。
 - `RadishNexus`：研发团队自部署优先的沟通、协作与交付枢纽。
 - `RadishInk`（萝卜墨笺）：以 Web 为主的 Markdown 写作与微信公众号排版工具，已部署。
 - `RadishLedger`（萝卜账簿）：本地优先、端到端加密的私人记账应用，Android / iOS 客户端处于 M0 移动核心与加密恢复验证。
-- `RadishRoot`（萝卜根系）：可解释操作与结构化交互的 Rust 实验操作系统，固定 QEMU 下文件服务与最小终端已验证，图形工作台继续建设。
-- `RadishForge`（萝卜锻坊）：从代码到可交付版本的自托管研发工作台，处于上游协议可行性验证。
-- `RadishChat`（萝卜聊天）：面向日常私聊、小群和 Markdown 消息的独立即时通讯工具，P1 自部署内测候选已通过本机联合验收。
+- `RadishRoot`（萝卜根系）为 Rust 实验操作系统，开发分支已在固定 QEMU 环境验收 M4 开发镜像。
+- `RadishForge`（萝卜锻坊）为自托管研发工作台，主线验证 Gitea 协议，开发分支已有仓库浏览和 Issue 操作原型。
+- `RadishChat`（萝卜聊天）面向日常私聊、小群和 Markdown 消息，P2 已通过本机联合验收，P3 在开发分支开展本机试验。
 
 ## GitHub 仓库
 
@@ -110,7 +110,7 @@ npm run check:http-smoke -- --base-url http://127.0.0.1:4500
 - `hub.radishx.com`：Radish
 - `ink.radishx.com`：RadishInk，主要以 Web 方式提供服务
 
-上述两个为独立产品入口。家族共享设计系统 [RadishUI](https://github.com/RadishIntelligence/RadishUI) 另有独立工程预览站 [ui.radishx.com](https://ui.radishx.com/)，通过 About 与页脚访问，不计入十四个产品。其他未部署项目不展示暂定域名或访问按钮。
+上述两个为独立产品入口。家族共享设计系统 [RadishUI](https://github.com/RadishIntelligence/RadishUI) 另有独立展示站 [ui.radishx.com](https://ui.radishx.com/)，通过 About 与页脚访问，不计入十四个产品。组件包 26.12.1 已在 GitHub Packages 受限发行，About 仍使用本站保留的 26.11.1 试点包。其他未部署项目不展示暂定域名或访问按钮。
 
 这些子域名不是当前官网 Vercel 项目的路由，也不需要在 Vercel 中为本官网做重写。它们由对应项目独立维护。
 
