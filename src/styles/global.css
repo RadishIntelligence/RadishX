@@ -257,12 +257,13 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 32px;
+  height: 28px;
   padding: 0 11px;
   border-radius: var(--rd-radius-pill);
   color: var(--rx-text-secondary);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
+  line-height: 1;
   transition:
     background-color var(--rd-motion-fast) var(--rd-ease-enter),
     color var(--rd-motion-fast) var(--rd-ease-enter);
