@@ -1,3 +1,5 @@
 # Tab-separated entries. See the family asset policy v1 documentation.
 version	1.0.1
 baseline	5f2fecdc22bfde64da01179ba3791b34349b974b
+allow	vendor/radish-ui/radish-ui-react-26.12.1-dev.da7d505.tgz	32002	0fc4d06cf6c1a393e6ce9a4d682a68b080d5fc0963b368d3d4f0a26ac73e16fe	2026-12-19	RadishUI da7d505 controlled react tarball approved by owner for RadishX refactor
+allow	vendor/radish-ui/radish-ui-tokens-26.12.1-dev.da7d505.tgz	4249	e57553dd27ff4a742d2743f56366ca592b2bc348f8a893f4ed2826c07673181c	2026-12-19	RadishUI da7d505 controlled tokens tarball approved by owner for RadishX refactor

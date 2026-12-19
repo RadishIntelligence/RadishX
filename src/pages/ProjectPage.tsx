@@ -1,6 +1,10 @@
+import { Button, Card, DescriptionList, StatusBadge, Tag } from "@radishintelligence/radish-ui-react";
+
 import type { ProjectRouteId } from "../app/routes";
 import { ProjectHeroArt } from "../components/project/ProjectHeroArt";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "../components/ui/Icons";
 import { RouteLink } from "../components/ui/RouteLink";
+import { statusTone } from "../components/ui/statusTone";
 import { projectById, projects } from "../data/projects";
 
 type ProjectPageProps = {
@@ -27,7 +31,6 @@ function ProjectName({ name }: { name: string }) {
       </>
     );
   }
-
   return <>{name}</>;
 }
 
@@ -48,161 +51,161 @@ export function ProjectPage({ projectId }: ProjectPageProps) {
     actions.push({ label: "阅读文档", href: docsLink.href });
   }
   for (const link of secondaryLinks) {
-    if (actions.length >= 3) {
-      break;
-    }
+    if (actions.length >= 3) break;
     actions.push({ label: link.label, href: link.href });
   }
 
   const exploreName = project.id === "radish" ? "Radish" : project.shortName;
 
+  const metaItems = [
+    {
+      label: "状态",
+      value: <StatusBadge tone={statusTone(project.status)}>{project.status}</StatusBadge>,
+    },
+    {
+      label: "当前阶段",
+      value: project.stage,
+    },
+    {
+      label: "Web 入口",
+      value: project.domain ? <code>{project.domain.name}</code> : "暂无公开站点",
+    },
+  ];
+
   return (
-    <div className="project2-page">
-      <section className="project2-hero">
-        <div className="project2-hero__inner">
-          <div className="project2-hero__copy">
-            <RouteLink className="project2-back" to="/#collection">
-              <span aria-hidden="true">←</span>
+    <div className="project-page">
+      <section className="project-hero">
+        <div className="rx-container project-hero__grid">
+          <div className="project-hero__copy">
+            <RouteLink className="project-back" to="/#collection">
+              <ArrowLeftIcon size={14} />
               全部项目
             </RouteLink>
-            <p className="project2-kicker">{project.orbitLabel}</p>
-            <h1>
+            <p className="rx-eyebrow">{project.orbitLabel}</p>
+            <h1 className="project-hero__title">
               <ProjectName name={project.name} />
             </h1>
-            <p className="project2-hero__tagline">{project.tagline}</p>
-            <p className="project2-hero__summary">{project.summary}</p>
-            <ul className="project2-chips" aria-label={`${project.name} 标签`}>
+            <p className="project-hero__tagline">{project.tagline}</p>
+            <p className="project-hero__summary">{project.summary}</p>
+            <div className="project-chips" aria-label={`${project.name} 标签`}>
               {project.chips.map((chip) => (
-                <li key={chip}>{chip}</li>
-              ))}
-            </ul>
-            <div className="project2-actions">
-              {actions.map((action) => (
-                <a
-                  key={`${action.label}-${action.href}`}
-                  className={`project2-action ${action.primary ? "project2-action--primary" : "project2-action--secondary"}`}
-                  href={action.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.name} ${action.label}`}
-                >
-                  {action.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
+                <Tag key={chip}>{chip}</Tag>
               ))}
             </div>
-            <dl className="project2-facts" aria-label={`${project.name} 公开信息摘要`}>
-              <div>
-                <dt>状态</dt>
-                <dd>{project.status}</dd>
-              </div>
-              <div>
-                <dt>阶段</dt>
-                <dd>{project.stage}</dd>
-              </div>
-              <div>
-                <dt>Web 入口</dt>
-                <dd>{project.domain?.name ?? "暂无公开站点"}</dd>
-              </div>
-            </dl>
+            <div className="project-actions">
+              {actions.map((action) => (
+                <Button key={`${action.label}-${action.href}`} asChild variant={action.primary ? "primary" : "secondary"}>
+                  <a
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.name} ${action.label}`}
+                  >
+                    {action.label}
+                    <ArrowUpRightIcon size={15} />
+                  </a>
+                </Button>
+              ))}
+            </div>
           </div>
-          <ProjectHeroArt project={project} />
-        </div>
-      </section>
 
-      <section className="project2-section project2-focus" id="focus">
-        <div className="project2-section__inner">
-          <div className="project2-section__intro">
-            <p className="project2-kicker">Focus</p>
-            <h2>{project.role}</h2>
-          </div>
-          <div className="project2-focus__list">
-            {project.capabilities.map((capability, index) => (
-              <article className="project2-focus__item" key={capability}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{capability}</p>
-              </article>
-            ))}
+          <div className="project-hero__visual">
+            <ProjectHeroArt project={project} />
           </div>
         </div>
       </section>
 
-      <section className="project2-section project2-status" id="status">
-        <div className="project2-section__inner">
-          <div className="project2-section__intro">
-            <p className="project2-kicker">Current state</p>
-            <h2>{project.stage}</h2>
-            <p className="project2-status__value">{project.status}</p>
+      <section className="rx-section rx-section--surface" id="focus">
+        <div className="rx-container">
+          <div className="project-info-grid">
+            <Card padding="md" className="project-info-card">
+              <p className="rx-eyebrow">Focus</p>
+              <h2 className="project-info-card__title">{project.role}</h2>
+              <ol className="project-capability-list">
+                {project.capabilities.map((capability, index) => (
+                  <li key={capability}>
+                    <span className="project-capability-list__index">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{capability}</span>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+
+            <Card padding="md" className="project-info-card" id="status">
+              <p className="rx-eyebrow">Current state</p>
+              <h2 className="project-info-card__title">状态与进展</h2>
+              <DescriptionList items={metaItems} className="project-meta-list" />
+              <ul className="project-signals">
+                {project.signals.map((signal) => (
+                  <li key={signal}>{signal}</li>
+                ))}
+              </ul>
+            </Card>
           </div>
-          <ul className="project2-signals">
-            {project.signals.map((signal) => (
-              <li key={signal}>{signal}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      <section className="project2-section project2-explore" id="explore">
-        <div className="project2-section__inner">
-          <div className="project2-section__intro">
-            <p className="project2-kicker">Explore</p>
-            <h2>继续探索 {exploreName}。</h2>
-          </div>
-          <div className="project2-link-list">
-            {project.documentation.map((document) => (
-              <a
-                key={document.href}
-                className="project2-link"
-                href={document.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="project2-link__label">{document.label}</span>
-                <strong>{document.description}</strong>
-                <span className="project2-link__arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
+      <section className="rx-section" id="explore">
+        <div className="rx-container">
+          <header className="rx-section-head">
+            <div className="rx-section-head__copy">
+              <p className="rx-eyebrow">Explore</p>
+              <h2 className="rx-section-title">继续探索 {exploreName}</h2>
+            </div>
+          </header>
+          <div className="project-link-grid">
+            {project.documentation.map((doc) => (
+              <Card asChild key={doc.href} padding="md" className="project-link-card rx-card-link">
+                <a href={doc.href} target="_blank" rel="noopener noreferrer">
+                  <div className="project-link-card__top">
+                    <span className="project-link-card__label">{doc.label}</span>
+                    <ArrowUpRightIcon size={15} />
+                  </div>
+                  <strong>{doc.description}</strong>
+                </a>
+              </Card>
             ))}
             {project.links.map((link) => (
-              <a
-                key={`${link.label}-${link.href}`}
-                className="project2-link"
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="project2-link__label">{link.label}</span>
-                <strong>{externalHref(link.href)}</strong>
-                <span className="project2-link__arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
+              <Card asChild key={`${link.label}-${link.href}`} padding="md" className="project-link-card rx-card-link">
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  <div className="project-link-card__top">
+                    <span className="project-link-card__label">{link.label}</span>
+                    <ArrowUpRightIcon size={15} />
+                  </div>
+                  <strong>{externalHref(link.href)}</strong>
+                </a>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="project2-related">
-        <div className="project2-section__inner">
-          <header className="project2-related__head">
-            <div>
-              <p className="project2-kicker">Continue</p>
-              <h2>继续浏览</h2>
+      <section className="rx-section rx-section--surface">
+        <div className="rx-container">
+          <header className="rx-section-head">
+            <div className="rx-section-head__copy">
+              <p className="rx-eyebrow">Continue</p>
+              <h2 className="rx-section-title">继续浏览</h2>
             </div>
-            <RouteLink className="project2-related__all" to="/#collection">
-              全部十二个项目
-              <span aria-hidden="true">↗</span>
-            </RouteLink>
-          </header>
-          <div className="project2-related__grid">
-            {related.map((item) => (
-              <RouteLink key={item.id} className="project2-related-card" to={item.path}>
-                <span className="project2-related-card__meta">{item.orbitLabel}</span>
-                <strong>{item.name}</strong>
-                <span>{item.tagline}</span>
-                <span className="project2-related-card__status">{item.status}</span>
+            <Button asChild size="sm" variant="ghost">
+              <RouteLink to="/#collection">
+                全部 {projects.length} 个项目
+                <ArrowUpRightIcon size={14} />
               </RouteLink>
+            </Button>
+          </header>
+          <div className="project-related-grid">
+            {related.map((item) => (
+              <Card asChild key={item.id} padding="md" className="project-related-card rx-card-link">
+                <RouteLink to={item.path}>
+                  <span className="project-related-card__meta">{item.orbitLabel}</span>
+                  <strong>{item.name}</strong>
+                  <p>{item.tagline}</p>
+                  <div className="project-related-card__status">
+                    <StatusBadge tone={statusTone(item.status)}>{item.status}</StatusBadge>
+                  </div>
+                </RouteLink>
+              </Card>
             ))}
           </div>
         </div>

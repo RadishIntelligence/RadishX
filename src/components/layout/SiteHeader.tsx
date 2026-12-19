@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Drawer, IconButton } from "@radishintelligence/radish-ui-react";
 
 import type { ThemePreference } from "../../app/theme";
 import { mainNavigation } from "../../data/navigation";
 import { projects } from "../../data/projects";
+import { ArrowUpRightIcon, MenuIcon } from "../ui/Icons";
 import { RouteLink } from "../ui/RouteLink";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
@@ -25,102 +27,83 @@ function isActive(currentPath: string, currentHash: string, href: string) {
 
 export function SiteHeader({ currentHash, currentPath, themePreference, onThemeChange }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [currentHash, currentPath]);
 
-  useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
-
-    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
-    };
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("pointerdown", handlePointerDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("pointerdown", handlePointerDown);
-    };
-  }, [menuOpen]);
-
-  const navigation = (label: string, closeAfterNavigate = false) => (
-    <nav className="site-header__nav" aria-label={label}>
-      {mainNavigation.map((item) =>
-        item.isExternal ? (
-          <a
-            key={item.label}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="RadishX GitHub 仓库"
-            onClick={() => closeAfterNavigate && setMenuOpen(false)}
-          >
-            {item.label}
-          </a>
-        ) : (
-          <RouteLink
-            key={item.label}
-            to={item.href}
-            aria-current={isActive(currentPath, currentHash, item.href) ? "page" : undefined}
-            onClick={() => closeAfterNavigate && setMenuOpen(false)}
-          >
-            {item.label}
-          </RouteLink>
-        ),
-      )}
-    </nav>
-  );
+  const renderLinks = (closeOnNavigate: boolean) =>
+    mainNavigation.map((item) =>
+      item.isExternal ? (
+        <a
+          key={item.label}
+          className="site-header__link"
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="RadishX GitHub 仓库"
+          onClick={() => closeOnNavigate && setMenuOpen(false)}
+        >
+          <span>{item.label}</span>
+          <ArrowUpRightIcon size={14} />
+        </a>
+      ) : (
+        <RouteLink
+          key={item.label}
+          className="site-header__link"
+          to={item.href}
+          aria-current={isActive(currentPath, currentHash, item.href) ? "page" : undefined}
+          onClick={() => closeOnNavigate && setMenuOpen(false)}
+        >
+          {item.label}
+        </RouteLink>
+      ),
+    );
 
   return (
-    <header className="site-header" ref={headerRef}>
-      <RouteLink className="site-header__brand" to="/" aria-label="RadishX 首页">
-        <img src="/favicon.ico" width="32" height="32" alt="" />
-        <span>RadishX</span>
-      </RouteLink>
+    <header className="site-header">
+      <div className="site-header__inner">
+        <RouteLink className="site-header__brand" to="/" aria-label="RadishX 首页">
+          <img src="/favicon.ico" width="24" height="24" alt="" />
+          <span>RadishX</span>
+        </RouteLink>
 
-      <div className="site-header__actions site-header__desktop-actions">
-        {navigation("主导航")}
-        <ThemeToggle preference={themePreference} onChange={onThemeChange} />
-      </div>
+        <div className="site-header__desktop">
+          <nav className="site-header__nav" aria-label="主导航">
+            {renderLinks(false)}
+          </nav>
+          <ThemeToggle preference={themePreference} onChange={onThemeChange} />
+        </div>
 
-      <div className="site-header__mobile-controls">
-        <button
-          className="site-header__menu-toggle"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="site-header-mobile-panel"
-          aria-label={menuOpen ? "关闭导航菜单" : "打开导航菜单"}
-          onClick={() => setMenuOpen((current) => !current)}
-        >
-          <span />
-          <span />
-        </button>
-        <div
-          className="site-header__mobile-panel"
-          id="site-header-mobile-panel"
-          hidden={!menuOpen}
-        >
-          {navigation("移动主导航", true)}
-          <div className="site-header__mobile-theme">
-            <span>Theme</span>
-            <ThemeToggle preference={themePreference} onChange={onThemeChange} />
-          </div>
+        <div className="site-header__mobile">
+          <IconButton
+            size="sm"
+            variant="ghost"
+            label="打开导航菜单"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+          >
+            <MenuIcon size={18} />
+          </IconButton>
         </div>
       </div>
+
+      <Drawer
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+        title="RadishX"
+        description="导航与外观"
+        closeLabel="关闭导航菜单"
+        className="site-header__drawer"
+      >
+        <nav className="site-header__drawer-nav" aria-label="移动主导航">
+          {renderLinks(true)}
+        </nav>
+        <div className="site-header__drawer-theme">
+          <span>外观主题</span>
+          <ThemeToggle preference={themePreference} onChange={onThemeChange} />
+        </div>
+      </Drawer>
     </header>
   );
 }

@@ -1,7 +1,7 @@
 # RadishUI 组件消费与有限试点
 
-状态：11 月 8 日临时消费已完成；11 月 11 日产品实施与技术验收完成（本地分支）；11 月 12 日所有者确认有限采用；PR #1 已合并（`72bdcfd`）并完成生产部署，生产核验通过
-最后更新：2026-11-12
+状态：11 月 8 日临时消费已完成；11 月 11 日产品实施与技术验收完成；11 月 12 日所有者确认有限采用并合并上线（`72bdcfd`）；**2026-12-19 已完成全站重构 Phase 1–5（路线 1 精炼现代技术官网尺度与组件全量接入）本地实施、构建门禁、三端浏览器（Chrome 71/71、Firefox 30/30、Safari 30/30）与回滚验证，待萝卜SAMA 视觉与采用收益签收**
+最后更新：2026-12-19
 主要归属：品牌视觉与素材（家族 UI 参考规范）
 协同：页面与交互（About 联系区）、质量与发布（构建与浏览器检查）
 
@@ -195,3 +195,44 @@
 - 评估 55 个 Radix 子包的安装面是否可接受；必要时拆分共享包依赖或子路径导出。
 - 评估 RadishUI React 包的 `dist` / 类型导出。
 - 采用收益明确后，再选择一个真实产品交互场景；不预先承诺 Nexus / Mind 的整页迁移。
+
+<a id="refactor-phase-1-2026-12-19"></a>
+
+## 2026-12-19 全站重构 Phase 1：受控双包迁移与方案 A Token 收口
+
+经萝卜SAMA 确认采用「方案 A（青玉/雾蓝家族视觉统一）+ 路径 2A（消费含 F-03 与 `Button asChild` 的受控双包）+ 3A（轻量系统字体回退）」，按本仓单分支规则在本地 `master`（基线 `777a4ce`）完成 Phase 1 实施与验证，未提交、未推送。
+
+**受控包输入（RadishUI `dev` `da7d505`）**
+
+| 包 | 产物 | 大小 | SHA-256 | lockfile integrity |
+| --- | --- | --- | --- | --- |
+| `@radishintelligence/radish-ui-react` | `vendor/radish-ui/radish-ui-react-26.12.1-dev.da7d505.tgz` | 32,002 B | `0fc4d06cf6c1a393e6ce9a4d682a68b080d5fc0963b368d3d4f0a26ac73e16fe` | `sha512-2XaXxTFA/b7IkhPVYyE3vUtxoVwgo0I+FI9KpQzFzQNtCS/RdvlAbptPS60rCY02anR8IUV8/kVrcQtU8wxaUg==` |
+| `@radishintelligence/radish-ui-tokens` | `vendor/radish-ui/radish-ui-tokens-26.12.1-dev.da7d505.tgz` | 4,249 B | `e57553dd27ff4a742d2743f56366ca592b2bc348f8a893f4ed2826c07673181c` | `sha512-iMCIgQe19G4K7b6ezcVaTe2M6k5l85dUuXg7BinXpL9iU4PTNymtgiOqzKMTl6CjCxzJQTR0R2CqD2wrJaCHNg==` |
+
+- **改动范围**：移除旧 `26.11.1` 双包与 184 行 `src/styles/family-ui-tokens.css`；`src/main.tsx` 改引 `@radishintelligence/radish-ui-tokens/tokens.css`；`src/styles/tokens.css` 统一映射到 `--rd-*` 并仅保留薄 Brand 展示层（深墨页脚、萝小白展台、14 项目强调色、`--rx-motion-brand`）；同步 `src/app/theme.ts` 与 `index.html` 主题底色（`#F4F8F6` / `#181F20`）并移除 `src/app/metadata.ts` 硬覆盖 `theme-color`（修复 Q01）；`src/pages/RadishUIEntry.tsx` 切至新包名并移除 `src/styles/about-v2.css` 临时暖色桥接覆写；`src/styles/home-v2.css` 改用 `--rx-motion-brand` 与 `--rd-ease-enter`。
+- **首包与构建**：离线 `npm ci --offline`（101 包 / 1s / 0 漏洞）、`type-check`、`check:local-release`（29 图 / 4 产物 / 17 路由）、`check:agent-guides` 全通；首包 JS+CSS gzip 由 `98.27 kB`（`85.22 + 13.05`）降至 `97.35 kB`（`85.21 + 12.14`，`-0.92 kB`）；`RadishUIEntry` 仍仅在 `/about` 懒加载（JS `15.76 kB` + CSS `7.91 kB` gzip）。
+- **验证与回滚**：`check:http-smoke`（18 路由 / 29 图）通过；Chrome 覆盖 1440 / 390 / 320 × 明暗 × `/`、`/radish`、`/mascot`、`/about` 共 **55/55 通过**（0 溢出、0 控制台/页面错误、Q01 跨页持久化、Dialog 动效与 Escape 回焦、非 About 路由不预加载入口 chunk）；在 `/tmp/radishx-rollback-777a4ce` 临时 worktree 实测 `777a4ce` 离线 `npm ci` + `check:local-release` 通过并清理 worktree。
+- **未覆盖与状态**：Phase 1 完成后经萝卜SAMA 预览复审确认采用「路线 1」，随即推进并完成下述 Phase 2–5。
+
+<a id="refactor-route1-2026-12-19"></a>
+
+## 2026-12-19 全站重构 Phase 2–5：路线 1 精炼尺度与全站组件接入
+
+Phase 1 预览复审后，萝卜SAMA 确认采用 **路线 1（精炼现代技术官网）** 完成全站尺度与版式重构，继续在本地 `master`（基线 `777a4ce`）实施，未提交、未推送、未部署。
+
+- **壳层、字阶与基础控件（Phase 2）**：
+  - 全站版心由 `1312px` 收敛至 `1184px`；顶栏高度收紧至 `56px`（含底边实测 `57px`）；Hero H1 收敛为 `46px`（内页 `38–40px`，Mascot 衬线 `52px`），正文字号 `14–15px`，全站可见文字字号下限统一至 `12px`（彻底消除旧版 84–176px 膨胀标题与 9–11px 蚂蚁字，同步收口 **Q05**）。
+  - `src/main.tsx` 统一引入 `@radishintelligence/radish-ui-tokens/tokens.css` 与 `@radishintelligence/radish-ui-react/styles.css`；`ThemeToggle.tsx` 改用共享 `ToggleGroup size="sm"`（高 `28px`，配 `ariaLabel` / `title`）；`SiteHeader.tsx` 移动菜单改用共享 `IconButton` + `Drawer`（获得 Radix 焦点陷阱、滚动锁与 Escape 回焦）；合并三套手写按钮样式为共享 `Button`（含 `asChild`）；退役 `StatusChip.tsx`，新增 `statusTone.ts` 映射至共享 `StatusBadge` 与 `Tag`；`NotFoundPage.tsx` 改用共享 `Empty` + `Button asChild`；新增轻量 `src/components/ui/Icons.tsx` 内联图标，避免直接导入未在 `package.json` 声明的传递依赖 `lucide-react`；`App.tsx` 修复跨页 / 同页 hash 锚点焦点交接（**Q03**）。
+- **页面重构（Phase 3–4）**：
+  - 首页：`HomeHero.tsx` 精选切换改用共享 `Tabs` / `TabsList` / `TabsContent` + `Card` + `Button asChild`；`HomeCollection.tsx` 改为共享 `ToggleGroup` 分类筛选（全部 14 / 4 分类）+ 3 列等高 `Card asChild` 网格；`HomeMascot.tsx` 收紧为紧凑深青玉展台横幅。
+  - 14 个产品详情页：`ProjectPage.tsx` 采用紧凑双栏 Hero、`Button asChild`、`Tag`、等高双 `Card`（含共享 `DescriptionList` + `StatusBadge`）、外链 `Card asChild` 网格与 4 列关联卡（动态输出 `全部 14 个项目`）；保留 `ProjectHeroArt.tsx` / `ProjectArtwork.tsx` 领域展面并修复 Radish 角色展面底标重叠。
+  - About 与 Mascot：`AboutPage.tsx` 修复 **Q06**（QQ `2101827166` 改为复制按钮 + 共享 `Toast` 反馈，移除失效的 `https://qm.qq.com/`），17 仓库与 5 域名接入 3 列 `Card`、`StatusBadge`、`Tag`，`RadishUIEntry.tsx` 简化为直用共享 `Button` + `Dialog`；`MascotPage.tsx` 保留深青玉展台、三形态、7 画廊、5 列 10 表情候选与 2×2 使用边界，接入 `Card` / `StatusBadge` / `Tag` 并优化白底插画卡片圆角装裱。
+- **代码体量与首包变化（相对 `master` 基线 `777a4ce`）**：
+  - 源码与样式净删 **2,528 行**（`src/` + `index.html` + `package.json`：`+1,957 / -4,595`，含新增 `Icons.tsx` 93 行与 `statusTone.ts` 17 行），零未声明传递依赖。
+  - 构建产物：CSS gzip 由 `13.05 kB` 降至 **`12.78 kB`**（`-0.27 kB`）；因共享组件已用于首屏壳层与全站，JS 由主入口 `85.22 kB` + 懒加载 `RadishUIEntry` `15.60 kB`（原全站合计 `117.98 kB` gzip）合并为单入口 `110.30 kB`（全站合计 `123.08 kB` gzip，`+5.10 kB`）。
+- **验证证据（2026-12-19，目录 `RadishUI/output/radishx-route1-qa/`）**：
+  - 门禁与烟测：`npm run type-check`、`npm run check:local-release`（29 图 / 2 产物 / 17 路由）、`npm run check:agent-guides` 与 `npm run check:http-smoke`（18 路由 / 29 图片）全部通过。
+  - **Chrome（Playwright）71/71 通过**（0 失败）：覆盖 `1440×900` / `390×844` / `320×568` × 明暗 × 7 代表路由（`/`、`/radish`、`/catalyst`、`/mind`、`/about`、`/mascot`、`/does-not-exist`），验证语义 token、Q01 主题色持久化与动态切换、Q03 hash 聚焦、Q05 最小可见字号 ≥ 12px、Q06 QQ 复制与 `Toast`、首页 `Tabs` 切换与 `ToggleGroup` 14→6→14 筛选、About `Dialog` 与移动 `Drawer` 打开 / Escape 关闭回焦、全部可见图片加载、0 横向溢出与 0 控制台/页面错误。
+  - **Firefox 159.0.1（30/30 通过）**与 **Safari 27.3（30/30 通过）**：覆盖 `1440×900` / `390×844` × 明暗 × 5 代表路由与原生指针/键盘交互（`Tabs`、`ToggleGroup` 筛选、QQ 复制 `Toast`、About `Dialog`、移动 `Drawer` Escape 回焦），0 失败、0 溢出；三端关键实图均已目视核对，临时端口（4503 / 4504 / 4453 / 9225）与临时 Firefox profile 均已清理。
+  - 回滚验证沿用同日 `777a4ce` 干净 worktree 离线 `npm ci` + `check:local-release` 通过记录。
+- **未覆盖与状态**：真实屏幕阅读器（VoiceOver / NVDA）、Windows 高对比、实体移动设备、浏览器整页 200% 缩放与线上生产核验仍未覆盖；全部改动保留在本地 `master` 未提交、未推送、未部署，待萝卜SAMA 审阅确认视觉与采用收益。

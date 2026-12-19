@@ -69,6 +69,10 @@ export function App() {
       if (target) {
         const frameId = window.requestAnimationFrame(() => {
           target.scrollIntoView({ behavior, block: "start" });
+          if (!target.hasAttribute("tabindex")) {
+            target.setAttribute("tabindex", "-1");
+          }
+          target.focus({ preventScroll: true });
         });
         return () => window.cancelAnimationFrame(frameId);
       }

@@ -1,72 +1,69 @@
 # RadishX 官网 UI 差异附录
 
-- 运行时 token：family-ui `v26.7.3` 灰玉参考。
-- 首页、项目详情、About 与 Mascot：R2.2 React-first 编辑式页面；以现行实现和已确认的桌面 / 移动截图为视觉基线。
-- 共享 Header / Footer / 按钮 / 标题层级：`global.css` 承载，页面样式按页面拆分。
-- Profile：Brand 展示面。
+- 运行时 token：`@radishintelligence/radish-ui-tokens`（`26.12.1-dev.da7d505` 受控产物，青玉 / 雾蓝语义底座），旧 `family-ui-tokens.css`（v26.7.3 暖纸副本）已移除。
+- 共享组件与交互：`@radishintelligence/radish-ui-react`（`Button`、`IconButton`、`ToggleGroup`、`Tabs`、`Drawer`、`Dialog`、`Toast`、`Card`、`StatusBadge`、`Tag`、`DescriptionList`、`Empty`）。
+- 首页、项目详情、About 与 Mascot：2026-12-19 路线 1（精炼现代技术官网尺度）React 实现；以现行实现和三端验收截图为本地视觉候选。
+- 共享 Header / Footer / 容器原语：`global.css` 承载，页面样式按页面拆分。
+- Profile：Brand 展示面（保留深青玉展台、深墨页脚、衬线展示字与 14 产品领域展面）。
 - 页面范围、验收与下一步以 [当前规划](../planning/current.md) 为准。
 
-本附录记录本站 token 映射、组件事实及规范偏离。family-ui 是通用参考，不要求其他项目同步采用本站实现。
+本附录记录本站 token 映射、组件事实及规范偏离。RadishUI 是家族通用设计系统，不要求将本站品牌展示层回流到通用组件包。
 
 ## Token 实现
 
-- `src/styles/family-ui-tokens.css` 是 `docs/design/family-ui/tokens/tokens.css` 的运行时副本，提供 `--rd-*`。
-- `src/styles/tokens.css` 将通用语义映射为 `--rx-*`，同时定义站点特有值；不是所有 `--rx-*` 都是上游别名。
-- 当前引入顺序为 `family-ui-tokens.css → tokens.css → global.css → home-v2.css → project-v2.css → about-v2.css → mascot-v2.css`，见 `src/main.tsx`。
-- 组件样式优先消费 `--rx-*`；`global.css` 负责基础层、共享 Header / Footer、按钮、标题层级与通用控件，`home-v2.css`、`project-v2.css`、`about-v2.css`、`mascot-v2.css` 只服务对应页面。旧 `home-v1.css` 与 `utilities.css` 已删除。
-- `--rx-content-max` 已与 R2.2 页面宽度对齐为 `1312px`；首页 / 详情页仍保留各自的局部最大宽度变量。
-- 更新副本时比较上游版本和实际差异，不只修改版本号；通用参考变更与本站采用分别决定。
+- `@radishintelligence/radish-ui-tokens/tokens.css` 是唯一的 `--rd-*` 语义底座；旧 `src/styles/family-ui-tokens.css` 已删除。
+- `src/styles/tokens.css` 将通用语义映射到 `--rx-*`（其中 `--rx-text-muted` 收敛至 `--rd-text-secondary`，确保可读性），同时定义极薄的站点 Brand 展示变量。
+- 当前引入顺序为 `@radishintelligence/radish-ui-tokens/tokens.css → @radishintelligence/radish-ui-react/styles.css → tokens.css → global.css → home-v2.css → project-v2.css → about-v2.css → mascot-v2.css`，见 `src/main.tsx`。
+- `--rx-content-max` 与 RadishUI 展示站对齐为 `1184px`；顶栏固定 `56px`；桌面正文字号 `14px`，可见辅助文字下限统一为 `12px`（`--rd-font-size-xs`）。
 
 ## 站点特有 token
 
 | Token | 用途 |
 | --- | --- |
-| `--rx-font-body` / `--rx-font-heading` / `--rx-font-serif` / `--rx-font-mono` | Brand 字体栈；Inter / Geist 等是候选字体名称，当前未加载外部字体，实际显示依赖本机字体与 fallback |
-| `--rx-space-page-x` / `--rx-content-max` | 页面边距与内容宽度 |
-| `--rx-shadow-color` | 暖棕阴影分量；暗色为黑色 |
-| `--rx-state-success-strong` / `--rx-state-warning-strong` | 状态文字的站点变体 |
-| `--rx-brand-stage` / `--rx-brand-stage-muted` | 首页与 Mascot 页的深灰玉舞台 |
-| `--rx-transition-base` | 对 family-ui motion 时长和曲线的组合 |
+| `--rx-font-body` / `--rx-font-heading` / `--rx-font-mono` | 继承 `--rd-font-sans` / `--rd-font-mono`，保持轻量系统字体回退，未新增外部 Web 字体包 |
+| `--rx-font-serif` | 品牌主张与 Mascot 主标衬线展示字栈（`"Noto Serif SC", "Songti SC", STSong, serif`） |
+| `--rx-space-page-x` / `--rx-content-max` | 页面水平留白（`clamp(16px, 3vw, 32px)`）与 `1184px` 内容版心 |
+| `--rx-bg-ink` / `--rx-text-on-ink` | 深墨页脚与反白前景 |
+| `--rx-brand-stage` / `--rx-brand-stage-muted` | 首页 Mascot 横幅、Mascot 详情页与 About 索引卡的深青玉展台 |
+| `--rx-accent-jade` / `--rx-accent-ink` / `--rx-accent-earth` / `--rx-accent-purple` / `--rx-accent-grayjade` | 14 个产品领域展面的强调色 |
+| `--rx-motion-brand` | 品牌面板切换动效时长（`240ms`，`prefers-reduced-motion: reduce` 下归零） |
 
 ## 主题与暗色
 
-- `src/app/theme.ts` 管理 system / light / dark 偏好、localStorage 与系统主题监听。
-- `index.html` 在 React 执行前设置主题属性，减少首屏主题闪烁。
-- `ThemeToggle.tsx` 提供三个可直接选择的段控按钮；桌面位于 Header，移动位于展开菜单中，不是单按钮循环切换。
-- 暗色通过 `[data-rd-theme="dark"]` 覆盖上游与少量本站 token。
-- R2.2 页面主按钮用 `--rx-text-on-brand`，深色舞台用 `--rx-text-on-ink`；不同背景的前景语义不能统一替换。
-- 当前 metadata 会覆盖 `theme-color`，需随质量修正处理；页面 CSS 主题与浏览器主题色应分别验证。
+- `src/app/theme.ts` 管理 `system / light / dark` 偏好、`localStorage` 与系统主题监听，并统一维护 `meta[name="theme-color"]`（浅 `#F4F8F6` / 深 `#181F20`）。
+- `index.html` 在 React 执行前设置 `data-rd-theme` 与 `theme-color`，避免首屏闪烁。
+- `src/app/metadata.ts` 已移除浅色 `theme-color` 硬覆盖（Q01 已修复）。
+- `ThemeToggle.tsx` 基于 RadishUI `ToggleGroup`（`type="single"`、`size="sm"`）提供三段切换，桌面位于 56px 顶栏右侧，移动端位于导航 `Drawer` 底部。
+- 暗色通过 `[data-rd-theme="dark"]` 消费 RadishUI 暗色语义，并在 `tokens.css` 中仅覆写少量 Brand 展示变量。
 
 ## 页面与组件
 
 | 组件 | 实现位置 | 当前职责 |
 | --- | --- | --- |
-| 首页 Hero / 精选 | `HomeHero.tsx`、`ProjectArtwork.tsx`、`home-v2.css` | 品牌字形、品牌主张、四项精选切换与领域视觉 |
-| 首页项目目录 | `HomeCollection.tsx`、`ProjectArtwork.tsx`、`homeShowcase.ts` | 十三项分层展陈、分类标签与完整项目索引；2026-11-01 扩展见产品矩阵专题 |
-| 首页 Mascot | `HomeMascot.tsx`、`home-v2.css` | 深灰玉舞台、透明立绘与角色入口 |
-| 详情 Hero / 展面 | `ProjectPage.tsx`、`ProjectHeroArt.tsx`、`ProjectArtwork.tsx`、`project-v2.css` | 项目身份、动作、状态摘要与有图 / 无图领域展面 |
-| 详情信息段 | `ProjectPage.tsx`、`project-v2.css` | Focus / Current state / Explore / Continue 四段内容 |
-| About | `AboutPage.tsx`、`about-v2.css` | 联系方式、公众号二维码、仓库索引与 4 项域名边界 |
-| Mascot 详情 | `MascotPage.tsx`、`mascot-v2.css` | 三形态、7 张 Gallery、10 张表情候选与四组使用边界 |
-| 共享 Header | `SiteHeader.tsx`、`global.css` | 桌面导航、主题段控与移动菜单 |
-| 共享 Footer | `SiteFooter.tsx`、`global.css` | 默认全站页脚与首页 / 详情页紧凑页脚 |
-| 共享按钮 / 标题 | `global.css` | `.button`、`.eyebrow`、`.status-chip` 与全局标题层级 |
+| 首页 Hero / 精选 | `HomeHero.tsx`、`ProjectArtwork.tsx`、`home-v2.css` | 紧凑双栏 Hero、RadishUI `Tabs` 四项精选切换、`Button asChild` 与领域视觉 |
+| 首页项目目录 | `HomeCollection.tsx`、`homeShowcase.ts` | RadishUI `ToggleGroup` 分类筛选与 14 产品 3 列等高 `Card asChild` 网格 |
+| 首页 Mascot | `HomeMascot.tsx`、`home-v2.css` | 紧凑深青玉横幅、透明立绘与角色入口 |
+| 详情 Hero / 展面 | `ProjectPage.tsx`、`ProjectHeroArt.tsx`、`ProjectArtwork.tsx`、`project-v2.css` | 紧凑项目身份、`Button asChild`、`Tag` 与有图 / 无图领域展面 |
+| 详情信息段 | `ProjectPage.tsx`、`project-v2.css` | Focus / Current state 等高双 `Card`（含 `DescriptionList` + `StatusBadge`）、Explore 外链卡与 Continue 4 列关联卡 |
+| About | `AboutPage.tsx`、`RadishUIEntry.tsx`、`about-v2.css` | 紧凑索引卡、公众号二维码、QQ 号复制 + `Toast`（Q06 修复）、17 仓库 / 5 域名 3 列 `Card` 与 RadishUI `Dialog` |
+| Mascot 详情 | `MascotPage.tsx`、`mascot-v2.css` | 深青玉展台、三形态 `Card`、7 张画廊、5 列 10 表情候选与 2×2 使用边界 |
+| 404 空态 | `NotFoundPage.tsx`、`global.css` | RadishUI `Empty` 与返回首页 `Button asChild` |
+| 共享 Header / Footer | `SiteHeader.tsx`、`SiteFooter.tsx`、`global.css` | 56px 顶栏、移动 `IconButton` + `Drawer` 与紧凑深墨页脚 |
+| 轻量图标与状态映射 | `Icons.tsx`、`statusTone.ts` | 10 个内联 SVG 图标（零传递依赖）与项目状态到 `StatusBadge` 语义 tone 的映射 |
 
 ## 已知差异与处置
 
 | 对照项 | 当前事实 | 处置 |
 | --- | --- | --- |
-| 字体来源 | 站点使用带 Inter / Geist 的系统 fallback 栈 | 描述为字体栈偏好，不宣称已引入 Web 字体；新字体仍需授权 |
-| 焦点环 | 使用灰玉品牌色混合透明度，上游参考为墨蓝 focus-ring | 保留本站表达，结合真实背景复核可见性，不沿用“品牌红”旧说明 |
-| 字距与字号 | R2.2 全站共享标题层级使用 `-0.02em`，页面仍使用含 `vw` 的 `clamp()`；旧 `home-v1.css` 中的更强负字距已删除 | 后续按桌面、移动及文字缩放证据确认；不继续扩大负字距 |
-| muted 小字 | R2.2 页面主要微标签改用次文字 token；全站 muted 小字仍有低对比度风险 | 继续复核实际背景并达到普通文字 4.5:1；优先明确本站修改范围，不自动改全家族规范 |
-| 暗色精确设计 | R2.2 首页、详情页、About 与 Mascot 已做暗色可用性检查，尚未建立独立暗色精确稿 | 保持可读性；暗色设计扩展另行确定，不把可用性检查当作精确稿验收 |
-| 旧样式残留 | 共享 Header 已迁入 `global.css`；`home-v1.css`、`utilities.css` 与旧首页 / 详情选择器已删除 | 后续新增页面按页面拆分样式，不恢复旧选择器 |
+| 字体来源 | 沿用 RadishUI `--rd-font-sans` / `--rd-font-mono` 系统回退栈，未引入 `@fontsource-variable/*` | 按决策 3A 保持首包轻量；如需与展示站逐像素对齐字体，另行评估授权 |
+| 图标实现 | 站点页面使用本地 `src/components/ui/Icons.tsx` 内联 SVG，不直接从传递依赖 `lucide-react` 导入 | 避免 phantom dependency；共享组件内部图标继续由 `@radishintelligence/radish-ui-react` 自行承载 |
+| 暗色精确设计 | 已完成三端（Chrome / Firefox / Safari）桌面与移动暗色可用性及实图复核 | 保持对比度与语义一致；暂不单独维护一套独立暗色稿 |
+| 品牌展示层边界 | 深墨页脚、深青玉展台、衬线主标与 14 产品领域展面留在 RadishX | 严格留在产品层，不回流到 RadishUI 通用包 |
 
-具体问题、证据等级和验收项见 [官网质量与对外表达收口](../features/site-quality-and-public-content.md)。这里记录偏离事实，不把未修复项描述成已达标。
+具体质量项、证据等级和验收状态见 [官网质量与对外表达收口](../features/site-quality-and-public-content.md) 与 [RadishUI 迁移记录](../features/radishui-pilot.md#refactor-route1-2026-12-19)。
 
 ## 维护规则
 
-- 通用原则维护于 family-ui，本站差异维护于本附录。
-- 更新视觉基线时同步组件职责与样式引入顺序，删除已失效的“待迁移”描述。
+- 通用组件与 token 契约维护于 RadishUI，本站品牌层差异维护于本附录。
+- 更新视觉基线时同步组件职责与样式引入顺序，删除已失效的历史描述。
 - 阶段完成与验证事实记录到当前规划和开发日志，不在本附录重复维护进度清单。

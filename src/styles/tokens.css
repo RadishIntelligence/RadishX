@@ -1,68 +1,76 @@
 /*
  * RadishX 站点 token（--rx-*）
- * 语义值通过 --rd-* 接入；本站映射与当前版本见 docs/design/ui-addendum.md。
- * 组件与 global.css 继续消费 --rx-*，无需改动；仅 Brand 面站点特有项保留独立值。
- * --rd-* 上游定义见 ./family-ui-tokens.css（从 docs/design/family-ui/tokens/tokens.css 复制）。
+ * 基础语义变量统一继承 @radishintelligence/radish-ui-tokens/tokens.css（--rd-*），
+ * 本文件仅承载 --rx-* 别名与 RadishX Brand 展示面特有变量。
  */
 :root {
-  /* —— 继承 family-ui 语义层（Brand 面）—— */
+  /* —— 继承 RadishUI 语义层 —— */
   --rx-bg-app: var(--rd-bg-app);
   --rx-bg-surface: var(--rd-bg-surface);
   --rx-bg-muted: var(--rd-bg-muted);
-  --rx-bg-ink: var(--rd-bg-ink);
   --rx-text-primary: var(--rd-text-primary);
   --rx-text-secondary: var(--rd-text-secondary);
-  --rx-text-muted: var(--rd-text-muted);
-  --rx-text-on-brand: var(--rd-text-on-brand);
-  --rx-text-on-ink: var(--rd-text-on-ink);
+  --rx-text-muted: var(--rd-text-secondary);
+  --rx-text-on-brand: var(--rd-text-on-action);
   --rx-border-soft: var(--rd-border-soft);
-  --rx-border-strong: var(--rd-border-strong);
+  --rx-border-strong: var(--rd-border-control);
   --rx-brand-primary: var(--rd-brand-primary);
-  --rx-brand-hover: var(--rd-brand-hover);
+  --rx-brand-hover: color-mix(in srgb, var(--rd-brand-primary) 86%, var(--rd-text-primary));
   --rx-brand-soft: var(--rd-brand-soft);
   --rx-action-primary: var(--rd-action-primary);
   --rx-action-hover: var(--rd-action-hover);
-  --rx-action-soft: var(--rd-action-soft);
-  --rx-accent-jade: var(--rd-accent-jade);
-  --rx-accent-ink: var(--rd-accent-ink);
-  --rx-accent-earth: var(--rd-accent-earth);
-  --rx-accent-purple: var(--rd-accent-purple);
-  --rx-accent-grayjade: var(--rd-accent-grayjade);
+  --rx-action-soft: color-mix(in srgb, var(--rd-action-primary) 13%, transparent);
   --rx-state-success: var(--rd-state-success);
   --rx-state-warning: var(--rd-state-warning);
   --rx-state-danger: var(--rd-state-danger);
-  --rx-pattern-line: var(--rd-pattern-line);
-  --rx-shadow-soft: var(--rd-shadow-soft);
-  --rx-shadow-panel: var(--rd-shadow-panel);
-  --rx-shadow-popover: var(--rd-shadow-popover);
-  --rx-radius-card: var(--rd-radius-sm);
-  --rx-radius-craft: var(--rd-radius-lg);
+  --rx-state-success-strong: var(--rd-state-success);
+  --rx-state-warning-strong: var(--rd-state-warning);
+  --rx-shadow-panel: var(--rd-shadow-raised);
+  --rx-shadow-popover: var(--rd-shadow-popup);
+  --rx-shadow-soft: var(--rd-shadow-popup);
+  --rx-radius-card: var(--rd-radius-small);
+  --rx-radius-craft: var(--rd-radius-panel);
   --rx-radius-control: var(--rd-radius-pill);
+  --rx-transition-base: var(--rd-motion-base) var(--rd-ease-enter);
 
-  /* —— 站点特有：Brand 面品牌字体与页面尺度 —— */
-  --rx-font-body: Inter, "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
-  --rx-font-heading: Geist, Inter, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  /* —— RadishX Brand 展示面特有变量 —— */
+  --rx-bg-ink: #121a1b;
+  --rx-text-on-ink: #edf4f0;
+  --rx-brand-stage: #243832;
+  --rx-brand-stage-muted: #dcebe4;
+  --rx-pattern-line: color-mix(in srgb, var(--rd-brand-primary) 16%, transparent);
+  --rx-shadow-color: 24, 37, 54;
+  --rx-accent-jade: var(--rd-brand-primary);
+  --rx-accent-ink: var(--rd-action-primary);
+  --rx-accent-earth: #8c6342;
+  --rx-accent-purple: #6e5b8a;
+  --rx-accent-grayjade: #5e9480;
+
+  /* —— 字体栈与页面尺度（保持轻量系统回退，与 RadishUI 对齐）—— */
+  --rx-font-body: var(--rd-font-sans);
+  --rx-font-heading: var(--rd-font-sans);
   --rx-font-serif: "Noto Serif SC", "Songti SC", STSong, serif;
-  --rx-font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
-  --rx-space-page-x: clamp(20px, 5vw, 72px);
-  --rx-content-max: 1312px;
-
-  /* —— 过渡：R2.2 页面与共享控件共用的基础动效 —— */
-  --rx-transition-base: var(--rd-motion-base) var(--rd-ease-standard);
-
-  /* —— 站点特有：阴影暖棕分量（供 rgba() 叠加）与状态 chip 深字 —— */
-  --rx-shadow-color: 91, 66, 44;
-  --rx-state-success-strong: #2f705e;
-  --rx-state-warning-strong: #7d5749;
-  --rx-brand-stage: #33443c;
-  --rx-brand-stage-muted: #dfe8e0;
+  --rx-font-mono: var(--rd-font-mono);
+  --rx-space-page-x: clamp(16px, 3vw, 32px);
+  --rx-content-max: 1184px;
+  --rx-motion-brand: 240ms;
 }
 
-/* —— 站点特有 token 的暗色覆盖 —— */
+/* —— Brand 特有变量的暗色覆盖 —— */
 [data-rd-theme="dark"] {
+  --rx-bg-ink: #0f1516;
+  --rx-text-on-ink: #dde8e2;
+  --rx-brand-stage: #11191a;
+  --rx-brand-stage-muted: #223230;
+  --rx-pattern-line: color-mix(in srgb, var(--rd-text-primary) 12%, transparent);
   --rx-shadow-color: 0, 0, 0;
-  --rx-state-success-strong: #8fd4bd;
-  --rx-state-warning-strong: #e0b090;
-  --rx-brand-stage: #101511;
-  --rx-brand-stage-muted: #26352e;
+  --rx-accent-earth: #d1a482;
+  --rx-accent-purple: #b39fc9;
+  --rx-accent-grayjade: #83bfa8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rx-motion-brand: 0ms;
+  }
 }

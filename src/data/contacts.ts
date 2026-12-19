@@ -1,12 +1,22 @@
 import { projects } from "./projects";
 import { radishUIRepositoryUrl } from "./navigation";
 
-export const contacts = [
+export type ContactEntry = {
+  label: string;
+  value: string;
+  href?: string;
+  copyValue?: string;
+  action: string;
+  intent: string;
+  note: string;
+};
+
+export const contacts: ContactEntry[] = [
   {
     label: "QQ",
     value: "2101827166",
-    href: "https://qm.qq.com/",
-    action: "打开 QQ",
+    copyValue: "2101827166",
+    action: "复制 QQ 号",
     intent: "即时沟通",
     note: "公开联系号，适合临时沟通和事项确认。",
   },

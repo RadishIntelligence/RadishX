@@ -2,7 +2,6 @@ import type { AppRoute } from "./routes";
 
 const siteOrigin = "https://radishx.com";
 const siteName = "RadishX";
-const defaultThemeColor = "#f4efe6";
 const socialImagePath = "/images/social/radishx-og-image.png";
 const socialImageAlt = "RadishX 项目矩阵与萝小白品牌入口预览图";
 
@@ -61,7 +60,6 @@ export function applyRouteMetadata(route: AppRoute) {
   setCanonical(canonicalUrl);
   setMetaByName("description", route.description);
   setMetaByName("robots", robots);
-  setMetaByName("theme-color", defaultThemeColor);
   setMetaByProperty("og:title", route.title);
   setMetaByProperty("og:description", route.description);
   setMetaByProperty("og:type", "website");

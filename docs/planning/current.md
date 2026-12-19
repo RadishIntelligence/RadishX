@@ -1,14 +1,17 @@
 # 当前规划
 
-最后更新：2026-12-12（产品阶段与版本核对）
+最后更新：2026-12-19（RadishUI 全站重构路线 1 本地实现与三端验证）
 
 ## 当前阶段
 
-2026-10-17 的 R2.2 首页、十二项目详情、About、Mascot 与共享层已完成 React-first 实现和双端复核，所有者确认四页截图；Mascot 首批 10 张表情重裁已复核。页面和共享层详细结果见[整合目标](../features/site-design-refinement.md)，原阶段摘要与测量快照保留在[本周日志](../devlogs/2026-W44.md)。
+2026-12-19 按萝卜SAMA 确认的「方案 A + 方式 A + 轻量系统字体 + 路线 1（精炼现代技术官网）」完成 RadishX 全站采用 RadishUI 重构（Phase 1–5）的本地实施与跨端验证，改动保留在本地 `master`（基线 `777a4ce`），未提交、未推送、未部署。详情、包哈希、体量对比与三端证据见 [RadishUI 迁移记录](../features/radishui-pilot.md#refactor-route1-2026-12-19) 与 [2026-W51 日志](../devlogs/2026-W51.md)。
+
+2026-10-17 的 R2.2 实现与双端截图归档为前一代基线，原阶段摘要与测量快照保留在[本周日志](../devlogs/2026-W44.md)。
 
 ## 实现、验收与发布状态
 
-- React 与本地验证：指定 R2.2 页面批次已通过；不代表所有历史质量问题均已处理，细项见[质量目标](../features/site-quality-and-public-content.md#待处理问题)。
+- React 与本地验证：2026-12-19 路线 1 全站重构已通过 `type-check`、`check:local-release`、`check:agent-guides`、`check:http-smoke`（18 路由 / 29 图）、Chrome 71/71（1440 / 390 / 320 × 明暗）、Firefox 159.0.1（30/30）、Safari 27.3（30/30）及 `777a4ce` 回滚演练，并顺带修复 Q01 / Q03 / Q05 / Q06；真实辅助技术、实体设备、浏览器整页 200% 缩放与线上核验仍待补。
+- RadishUI 全站采用（本地候选）：已从旧 `26.11.1` `/about` 有限试点升级为全站消费 `@radishintelligence/radish-ui-*`（`26.12.1-dev.da7d505` 受控产物），涵盖 12 个共享组件与青玉/雾蓝语义底座，待萝卜SAMA 视觉复审与本地提交确认。范围与证据见 [RadishUI 迁移记录](../features/radishui-pilot.md#refactor-route1-2026-12-19)。
 - 设计：R2.2 以 React 实现、已确认的双端截图和页面专题为视觉基线。2026-11-14 停用 Pencil，取消 R2.2 的 `.pen` 回填。[视觉规范](../design/visual-guidelines.md#设计评审与源稿)
 - 线上：2026-11-14 官网仓库迁入 `RadishIntelligence/RadishX`，沿用 `DaBaiLuoBo/radish-x` 和主域 `radishx.com`。组织仓库 `master` 的自动生产部署和官网 HTTP smoke 已通过迁移验收。R2.2 的线上覆盖仍按对应发布候选核验。[迁移验收](../deployment/vercel.md#2026-11-14-迁入-radishintelligence)
 - RadishUI 有限试点：2026-11-11 在 `feature/radishui-about-entry` 本地完成实施与技术验收（Chrome 231 / Safari 9 / Firefox 9，干净安装与实际回滚）；2026-11-12 所有者确认有限采用。PR #1 已合并（`72bdcfd`）并部署，生产核验通过。范围与边界见[有限试点](../features/radishui-pilot.md#2026-11-12-采用登记与发布状态)。
@@ -16,9 +19,7 @@
 
 ## 当前活跃目标
 
-本批按[产品矩阵同步](../features/product-matrix-refresh.md#2026-12-12-产品阶段与版本)核对 Catalyst、Chat、Lex、Root、Forge 五页和 About 的 RadishUI 说明。访客应能区分主线记录、开发分支验证与可用版本。保留十四个产品、About 的 17 个仓库及现有公开入口。[本地双端复核](../devlogs/2026-W50.md)已完成，接续质量清单。线上核验另按发布候选和授权执行。
-
-第一顺位调整为[官网质量与对外表达收口](../features/site-quality-and-public-content.md)：先校准内容与问题现状，再修复本批必要问题，最后在候选与授权明确后核验线上。R2.2 首页、详情页、About、Mascot 与共享层已完成 React-first 实现、双端复核，并由所有者于 2026-10-17 确认四页截图；单张表情裁切已修复。[整体设计与美化](../features/site-design-refinement.md)保留历史基线和评审证据。四张 R2.1 主画板与一张交互说明保留为历史评审稿，不再直接代表当前官网页面。
+当前第一顺位为请萝卜SAMA 复审 **2026-12-19 RadishUI 全站重构（路线 1）** 的本地页面效果、尺度收紧与三端验证结果；确认后在本仓 `master` 完成本地提交，后续再单独评估发布候选、Q07 静态 SEO 输出与线上核验（推送与 Vercel 部署需另行明确授权）。
 
 ## 历史批次
 

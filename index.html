@@ -14,6 +14,10 @@
             document.documentElement.setAttribute("data-rd-theme", "dark");
           }
           document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute("content", dark ? "#181F20" : "#F4F8F6");
+          }
         } catch (e) {}
       })();
     </script>
@@ -22,7 +26,7 @@
       content="RadishX 是 萝卜智能 · Radish Intelligence 十四产品的官网与统一入口，展示社区、游戏、流程模拟、AI、中文输入、语言验证、离线通信、个人记忆、团队协作、写作排版、个人记账、实验操作系统、研发交付与即时通讯，以及虚拟形象萝小白。"
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f4efe6" />
+    <meta name="theme-color" content="#F4F8F6" />
     <meta property="og:title" content="RadishX - Radish 系列项目矩阵" />
     <meta
       property="og:description"

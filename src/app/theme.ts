@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 export type ThemePreference = "light" | "dark" | "system";
 
 const STORAGE_KEY = "radishx-theme";
-const DARK_BG = "#1a1713";
-const LIGHT_BG = "#f4efe6";
+const DARK_BG = "#181F20";
+const LIGHT_BG = "#F4F8F6";
 
 export function getStoredPreference(): ThemePreference {
   try {

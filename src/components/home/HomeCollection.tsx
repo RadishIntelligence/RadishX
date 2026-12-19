@@ -1,55 +1,80 @@
-import { getHomeCategory, homeCollection } from "../../data/homeShowcase";
+import { useMemo, useState } from "react";
+import { Card, StatusBadge, Tag, ToggleGroup } from "@radishintelligence/radish-ui-react";
+
+import { getHomeCategory, homeCategories, homeCollection, type HomeCategoryId } from "../../data/homeShowcase";
 import { projectById } from "../../data/projects";
+import { ArrowUpRightIcon } from "../ui/Icons";
 import { RouteLink } from "../ui/RouteLink";
-import { CollectionArt } from "../shared/ProjectArtwork";
+import { statusTone } from "../ui/statusTone";
+
+type FilterValue = "all" | HomeCategoryId;
 
 export function HomeCollection() {
+  const [activeCategory, setActiveCategory] = useState<FilterValue>("all");
+
+  const filterItems = useMemo(
+    () => [
+      { value: "all", label: `全部 (${homeCollection.length})` },
+      ...homeCategories.map((category) => ({
+        value: category.id,
+        label: category.note,
+      })),
+    ],
+    [],
+  );
+
+  const visibleItems = useMemo(
+    () =>
+      activeCategory === "all"
+        ? homeCollection
+        : homeCollection.filter((item) => item.category === activeCategory),
+    [activeCategory],
+  );
+
   return (
-    <section className="home2-collection" id="collection" aria-labelledby="home2-collection-title">
-      <span id="projects" className="home2-collection__anchor" aria-hidden="true" />
-      <div className="home2-collection__inner">
-        <header className="home2-collection__head">
-          <div>
-            <p className="home2-kicker">The collection</p>
-            <h2 id="home2-collection-title">
-              一片土壤，
-              <br />
-              不同的生长。
+    <section className="rx-section rx-section--surface home-collection" id="collection" aria-labelledby="home-collection-title">
+      <span id="projects" className="home-collection__anchor" aria-hidden="true" />
+      <div className="rx-container">
+        <header className="rx-section-head">
+          <div className="rx-section-head__copy">
+            <p className="rx-eyebrow">The collection</p>
+            <h2 id="home-collection-title" className="rx-section-title">
+              全部项目
             </h2>
           </div>
-          <div className="home2-collection__meta">
-            <span>项目索引 / {String(homeCollection.length).padStart(2, "0")}</span>
-            <p>按各自的节奏，持续探索。</p>
-          </div>
+          <ToggleGroup
+            type="single"
+            size="sm"
+            label="按分类筛选项目"
+            className="home-collection__filter"
+            value={activeCategory}
+            onValueChange={(value) => setActiveCategory(value as FilterValue)}
+            items={filterItems}
+          />
         </header>
 
-        <div className="home2-collection__grid">
-          {homeCollection.map((item) => {
+        <div className="home-collection__grid">
+          {visibleItems.map((item) => {
             const project = projectById[item.id];
             const category = getHomeCategory(item.category);
 
             return (
-              <RouteLink
-                key={project.id}
-                className={`home2-collection-item home2-collection-item--${item.tier} home2-collection-item--span-${item.span} home2-collection-item--tone-${item.tone}`}
-                to={project.path}
-                aria-label={`查看 ${project.name} 项目页`}
-              >
-                <CollectionArt projectId={project.id} tier={item.tier} tone={item.tone} />
-                <div className="home2-collection-item__body">
-                  <div className="home2-collection-item__meta">
-                    <span>{item.displayCategory ?? category.label}</span>
-                    <span>{project.status}</span>
+              <Card asChild key={project.id} padding="md" className="home-project-card rx-card-link">
+                <RouteLink to={project.path} aria-label={`查看 ${project.name} 项目页`}>
+                  <div className="home-project-card__top">
+                    <span className="home-project-card__cat">{item.displayCategory ?? category.label}</span>
+                    <StatusBadge tone={statusTone(project.status)}>{project.status}</StatusBadge>
                   </div>
-                  <div className="home2-collection-item__title">
+                  <div className="home-project-card__title">
                     <h3>{project.name}</h3>
-                    <span className="home2-collection-item__arrow" aria-hidden="true">
-                      ↗
-                    </span>
+                    <ArrowUpRightIcon className="home-project-card__arrow" size={16} />
                   </div>
-                  <p>{project.tagline}</p>
-                </div>
-              </RouteLink>
+                  <p className="home-project-card__tagline">{project.tagline}</p>
+                  <div className="home-project-card__foot">
+                    {project.domain ? <Tag>{project.domain.name}</Tag> : <Tag>{project.orbitLabel}</Tag>}
+                  </div>
+                </RouteLink>
+              </Card>
             );
           })}
         </div>

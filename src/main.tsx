@@ -2,8 +2,8 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "./app/App";
-import "@radish-ui/tokens/tokens.css";
-import "./styles/family-ui-tokens.css";
+import "@radishintelligence/radish-ui-tokens/tokens.css";
+import "@radishintelligence/radish-ui-react/styles.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
 import "./styles/home-v2.css";
