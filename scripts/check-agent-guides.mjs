@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const guidePaths = ["AGENTS.md", "CLAUDE.md"];
 const checkedPaths = [...guidePaths, "docs/development/agent-collaboration.md"];
+const claudeEntryTemplate = "# Claude Code Entry\n\nSee @AGENTS.md\n";
+const agentsMaxLines = 300;
+const agentsMaxBytes = 20480;
 const errors = [];
 
 async function readGuide(relativePath) {
@@ -24,10 +27,44 @@ async function readGuide(relativePath) {
   return content;
 }
 
+function stripFencedCodeBlocks(content) {
+  const lines = content.split("\n");
+  const kept = [];
+  let fenceChar = "";
+  let fenceLen = 0;
+
+  for (const line of lines) {
+    const match = line.match(/^\s*(`{3,}|~{3,})/);
+    if (match) {
+      const marker = match[1];
+      if (!fenceChar) {
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+        continue;
+      }
+      if (
+        marker[0] === fenceChar &&
+        marker.length >= fenceLen &&
+        /^\s*(`{3,}|~{3,})\s*$/.test(line)
+      ) {
+        fenceChar = "";
+        fenceLen = 0;
+        continue;
+      }
+    }
+    if (!fenceChar) {
+      kept.push(line.replace(/`+[^`\n]*`+/g, ""));
+    }
+  }
+
+  return kept.join("\n");
+}
+
 async function checkLocalLinks(relativePath, content) {
+  const prose = stripFencedCodeBlocks(content);
   const markdownLinkPattern = /!?\[[^\]]*\]\(([^)]+)\)/g;
 
-  for (const match of content.matchAll(markdownLinkPattern)) {
+  for (const match of prose.matchAll(markdownLinkPattern)) {
     const rawTarget = match[1].trim().replace(/^<|>$/g, "");
     const target = rawTarget.split(/\s+["']/)[0];
 
@@ -58,8 +95,20 @@ const checkedContents = new Map(
 const agentsGuide = checkedContents.get("AGENTS.md");
 const claudeGuide = checkedContents.get("CLAUDE.md");
 
-if (agentsGuide !== claudeGuide) {
-  errors.push("AGENTS.md and CLAUDE.md must have identical contents");
+if (!agentsGuide || agentsGuide.trim().length === 0) {
+  errors.push("AGENTS.md must not be empty");
+} else {
+  const lineCount = agentsGuide.replace(/\n$/, "").split("\n").length;
+  const byteCount = new TextEncoder().encode(agentsGuide).length;
+  if (lineCount > agentsMaxLines) {
+    errors.push(`AGENTS.md exceeds ${agentsMaxLines} lines (got ${lineCount})`);
+  }
+  if (byteCount > agentsMaxBytes) {
+    errors.push(`AGENTS.md exceeds ${agentsMaxBytes} bytes (got ${byteCount})`);
+  }
+}
+if (claudeGuide !== claudeEntryTemplate) {
+  errors.push("CLAUDE.md must match the exact @AGENTS.md pointer template");
 }
 
 await Promise.all(
@@ -76,5 +125,5 @@ if (errors.length > 0) {
   process.exitCode = 1;
 } else {
   console.log("Agent guide check passed.");
-  console.log("Agent guides are identical and have valid local links.");
+  console.log("CLAUDE.md pointer template and local links are valid.");
 }
