@@ -16,6 +16,7 @@
 | --- | --- |
 | 当前阶段、优先级、下一步 | [当前规划](docs/planning/current.md) |
 | Agent 协作、执行授权、文档分层 | [Agent 协作与执行规则](docs/development/agent-collaboration.md) |
+| 文档编写标准、元数据与 A/B/C 同步 | [文档编写标准](docs/STANDARDS.md) |
 | 页面、功能、素材替换或发布目标 | [功能与目标文档](docs/features/README.md)及对应 feature 文档 |
 | 工程结构、前端、响应式、验证和提交 | [开发规范](docs/development/standards.md) |
 | 视觉方向、RadishUI 差异与历史 family-ui | [UI 差异附录](docs/design/ui-addendum.md)、[视觉规范](docs/design/visual-guidelines.md)、[family-ui](docs/design/family-ui/README.md) |

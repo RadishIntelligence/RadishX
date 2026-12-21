@@ -7,6 +7,7 @@
 - [官网整体规划](planning/overview.md)：长期目标、能力地图与阶段出口。
 - [当前规划](planning/current.md)：项目阶段、已确认决策、下一步。
 - [Agent 协作与执行规则](development/agent-collaboration.md)：根入口、专题规则、当前规划与记录的职责边界。
+- [文档编写标准](STANDARDS.md)：文档元数据、同步分级与索引约定。
 - [功能与目标文档](features/README.md)：四个大专题、现有子专题的归属、任务状态与验收导航。
 - [开发规范](development/standards.md)：仓库、前端、公开内容维护、响应式、验证和提交规则。
 - [视觉规范](design/visual-guidelines.md)：官网气质、页面节奏、Radish 视觉参考和素材使用原则。
